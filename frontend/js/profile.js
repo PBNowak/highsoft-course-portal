@@ -206,8 +206,8 @@ document.getElementById("profile-overall-progress").textContent =
 
 document.getElementById("profile-progress-circle").style.background =
     `conic-gradient(
-        #7655d6 0% ${overallProgress}%,
-        #e9e2ff ${overallProgress}% 100%
+        var(--brand) 0% ${overallProgress}%,
+        var(--surface-band) ${overallProgress}% 100%
     )`;
 
 Highcharts.chart("profile-progress-chart", {
@@ -262,7 +262,8 @@ Highcharts.chart("profile-progress-chart", {
 
     series: [{
         name: "Progress",
-        color: "#7655d6",
+        // Read the brand colour from the CSS variables in style.css
+        color: getComputedStyle(document.documentElement).getPropertyValue("--brand").trim(),
         data: startedCourses.map(course => course.progress_percent)
     }]
 });
