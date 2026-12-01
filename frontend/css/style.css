@@ -184,7 +184,7 @@ header nav a:hover {
     gap: 10px;
     padding: 6px 24px 6px 6px;   /* less on the left so the icon sits close to the edge */
     background-color: var(--brand-deep);
-    color: #FFFFFF;
+    color: var(--surface-card);
     border-radius: 999px;        /* pill shape */
     font-weight: 600;
     text-decoration: none;
@@ -204,7 +204,7 @@ header nav a:hover {
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background-color: #FFFFFF;
+    background-color: var(--surface-card);
     color: var(--brand-accent);  /* icon color */
 }
 
@@ -359,7 +359,7 @@ header nav a:hover {
 
 /* Keep the open dropdown list white */
 .course-filters select option {
-    background-color: #FFFFFF;
+    background-color: var(--surface-card);
     color: var(--ink);
 }
 
@@ -415,7 +415,7 @@ header nav a:hover {
 
 .course-card:hover {
     transform: translateY(-1px);                     /* barely lifts */
-    box-shadow: 0 4px 12px rgba(42, 47, 102, 0.06);  
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-deep) 6%, transparent);  
     border-color: var(--brand-accent);
 }
 
@@ -443,7 +443,7 @@ header nav a:hover {
 .course-duration {
     margin: 0;
     font-size: 12px;
-    color: #625c73;
+    color: var(--muted);
     font-weight: 400;
 }
 
@@ -492,7 +492,7 @@ header nav a:hover {
 /* --- Footer bar --- */
 .site-footer {
     background-color: var(--muted);   /* same as the header */
-    color: #FFFFFF;
+    color: var(--surface-card);
     padding: 40px 24px 20px;
     margin-top: 60px;
 }
@@ -522,7 +522,7 @@ header nav a:hover {
 }
 
 .footer-nav a {
-    color: #FFFFFF;
+    color: var(--surface-card);
     text-decoration: none;
 }
 
@@ -535,7 +535,7 @@ header nav a:hover {
     max-width: 1200px;
     margin: 30px auto 0;
     padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-top: 1px solid color-mix(in srgb, var(--surface-card) 30%, transparent);
     font-size: 13px;
 }
 
@@ -562,7 +562,7 @@ header nav a:hover {
 }
 
 .lesson-sidebar {
-    background-color: #f5f7fb;
+    background-color: var(--surface-page);
     padding: 24px;
     border-radius: 12px;
 }
@@ -588,7 +588,7 @@ header nav a:hover {
 }
 
 #lesson-navigation a {
-    color: #30366f;
+    color: var(--brand-deep);
     text-decoration: none;
 }
 
@@ -598,17 +598,17 @@ header nav a:hover {
 
 #lesson-navigation a.active {
     font-weight: bold;
-    color: #2458c6;
+    color: var(--brand-accent);
 }
 
 #lesson-navigation a.completed {
-    color: #218052;
+    color: var(--success-ink);
 }
 /* Lesson progress consent */
 
 .progress-consent {
-    background-color: #f5f7fb;
-    border: 1px solid #dce3f0;
+    background-color: var(--surface-page);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 24px;
     margin-top: 32px;
@@ -617,7 +617,7 @@ header nav a:hover {
 
 .progress-consent h2 {
     margin-top: 0;
-    color: #30366f;
+    color: var(--brand-deep);
 }
 
 .progress-consent label {
@@ -631,11 +631,11 @@ header nav a:hover {
 .progress-consent input[type="checkbox"] {
     width: 18px;
     height: 18px;
-    accent-color: #30366f;
+    accent-color: var(--brand);
 }
 
 #save-consent {
-    background-color: #30366f;
+    background-color: var(--brand);
     color: white;
     border: none;
     border-radius: 8px;
@@ -645,18 +645,18 @@ header nav a:hover {
 }
 
 #save-consent:hover {
-    background-color: #2458c6;
+    background-color: var(--brand-hover);
 }
 
 #consent-message {
     margin-top: 12px;
-    color: #218052;
+    color: var(--success-ink);
 }
 /* Lesson completion section */
 
 .lesson-completion {
-    background-color: #f5f7fb;
-    border: 1px solid #dce3f0;
+    background-color: var(--surface-page);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 24px;
     margin-bottom: 24px;
@@ -664,7 +664,7 @@ header nav a:hover {
 
 .lesson-completion h2 {
     margin-top: 0;
-    color: #30366f;
+    color: var(--brand-deep);
 }
 
 #completion-message {
@@ -672,7 +672,7 @@ header nav a:hover {
 }
 
 #complete-lesson {
-    background-color: #30366f;
+    background-color: var(--brand);
     color: white;
     border: none;
     border-radius: 8px;
@@ -682,12 +682,12 @@ header nav a:hover {
 }
 
 #complete-lesson:hover:not(:disabled) {
-    background-color: #2458c6;
+    background-color: var(--brand-hover);
 }
 
 #complete-lesson:disabled {
-    background-color: #dce3e9;
-    color: #64748b;
+    background-color: var(--border);
+    color: var(--muted);
     cursor: not-allowed;
 }
 /* Previous and Next lesson buttons */
@@ -700,7 +700,7 @@ header nav a:hover {
 }
 
 .lesson-buttons button {
-    background-color: #30366f;
+    background-color: var(--brand);
     color: white;
     border: none;
     border-radius: 8px;
@@ -710,25 +710,25 @@ header nav a:hover {
 }
 
 .lesson-buttons button:hover:not(:disabled) {
-    background-color: #2458c6;
+    background-color: var(--brand-hover);
 }
 
 .lesson-buttons button:disabled {
-    background-color: #dce3e9;
-    color: #64748b;
+    background-color: var(--border);
+    color: var(--muted);
     cursor: not-allowed;
 }
 
 .lesson-buttons button:focus-visible {
-    outline: 3px solid #2458c6;
+    outline: 3px solid var(--brand-accent);
     outline-offset: 3px;
 }
 /* Lesson help section */
 .lesson-help {
     margin-top: 24px;
     padding: 24px;
-    background-color: #f5f7fb;
-    border: 1px solid #e1e5ee;
+    background-color: var(--surface-page);
+    border: 1px solid var(--border);
     border-radius: 12px;
 }
 
@@ -749,8 +749,8 @@ header nav a:hover {
 .lesson-practice {
     margin-top: 24px;
     padding: 24px;
-    background-color: #f5f7fb;
-    border: 1px solid #e1e5ee;
+    background-color: var(--surface-page);
+    border: 1px solid var(--border);
     border-radius: 12px;
 }
 
@@ -771,7 +771,7 @@ header nav a:hover {
 }
 
 #check-practice-answer {
-    background-color: #30366f;
+    background-color: var(--brand);
     color: white;
     border: none;
     border-radius: 8px;
@@ -781,11 +781,11 @@ header nav a:hover {
 }
 
 #check-practice-answer:hover {
-    background-color: #454f9c;
+    background-color: var(--brand-hover);
 }
 
 #check-practice-answer:focus-visible {
-    outline: 3px solid #6478d8;
+    outline: 3px solid var(--brand-accent);
     outline-offset: 3px;
 }
 
@@ -1222,7 +1222,7 @@ align-items: center;
     border-radius: 8px;
     padding: 16px;
     z-index: 10;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
 /* Lesson page - connect tabs and practice panel */
@@ -1269,8 +1269,8 @@ align-items: center;
 
 /* Disabled buttons */
 .lesson-page button:disabled {
-    background-color: #d9dce5;
-    color: #788196;
+    background-color: var(--border);
+    color: var(--muted);
     cursor: not-allowed;
 }
 
@@ -1325,10 +1325,10 @@ align-items: center;
     width: 120px;
     height: 120px;
     margin: 0 auto 24px;
-    border: 7px solid #10b981;
+    border: 7px solid var(--success-ink);
     border-radius: 50%;
-    background-color: #d1fae5;
-    color: #047857;
+    background-color: var(--success-bg);
+    color: var(--success-ink);
     font-size: 72px;
     display: flex;
     justify-content: center;
@@ -1349,7 +1349,7 @@ align-items: center;
     max-width: 100%;
     margin: 24px auto;
     padding: 12px 28px;
-    border: 1px solid #E5AC45;
+    border: 1px solid var(--attention-ink);
     border-radius: 999px;
     color: var(--muted);
     font-size: 14px;
@@ -1360,8 +1360,8 @@ align-items: center;
     width: 14px;
     height: 14px;
     flex-shrink: 0;
-    background-color: #D99A25;
-    border: 1px solid #946514;
+    background-color: var(--attention-ink);
+    border: 1px solid var(--attention-ink);
     border-radius: 50%;
 }
 
@@ -1422,7 +1422,7 @@ align-items: center;
    ========================= */
 
 .profile-page {
-    background-color: #f5f3ff;
+    background-color: var(--surface-page);
     min-height: 80vh;
     padding: 48px 24px 80px;
 }
@@ -1433,7 +1433,7 @@ align-items: center;
 }
 
 .profile-container > h1 {
-    color: #21154a;
+    color: var(--brand-deep);
     font-size: 36px;
     font-weight: 700;
     margin-bottom: 32px;
@@ -1446,19 +1446,19 @@ align-items: center;
     display: flex;
     align-items: center;
     gap: 24px;
-    background: #ffffff;
+    background: var(--surface-card);
     border-radius: 16px;
     padding: 28px 32px;
     margin-bottom: 32px;
-    box-shadow: 0 3px 12px rgba(33, 21, 74, 0.06);
+    box-shadow: 0 3px 12px color-mix(in srgb, var(--brand-deep) 6%, transparent);
 }
 
 .profile-avatar {
     width: 76px;
     height: 76px;
     border-radius: 50%;
-    background: #e9e2ff;
-    color: #39217a;
+    background: var(--surface-band);
+    color: var(--brand-deep);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1468,13 +1468,13 @@ align-items: center;
 }
 
 .profile-student-info h2 {
-    color: #21154a;
+    color: var(--brand-deep);
     font-size: 22px;
     margin: 0 0 8px;
 }
 
 .profile-student-info p {
-    color: #625c73;
+    color: var(--muted);
     font-size: 14px;
     margin: 4px 0;
 }
@@ -1496,15 +1496,15 @@ align-items: center;
 /* Profile progress section */
 
 .profile-progress {
-    background: #ffffff;
+    background: var(--surface-card);
     border-radius: 16px;
     padding: 32px;
     margin-bottom: 32px;
-    box-shadow: 0 3px 12px rgba(33, 21, 74, 0.06);
+    box-shadow: 0 3px 12px color-mix(in srgb, var(--brand-deep) 6%, transparent);
 }
 
 .profile-progress > h2 {
-    color: #21154a;
+    color: var(--brand-deep);
     font-size: 24px;
     margin: 0 0 28px;
 }
@@ -1518,7 +1518,7 @@ align-items: center;
 
 .profile-overall h3,
 .profile-course-chart h3 {
-    color: #39217a;
+    color: var(--brand-deep);
     font-size: 16px;
     font-weight: 600;
     margin-bottom: 20px;
@@ -1531,7 +1531,7 @@ align-items: center;
 #profile-overall-progress {
     font-size: 40px;
     font-weight: 700;
-    color: #39217a;
+    color: var(--brand-deep);
 }
 
 #profile-progress-chart {
@@ -1558,10 +1558,10 @@ align-items: center;
     border-radius: 50%;
     margin: 0 auto;
     background: conic-gradient(
-        #7655d6 0%,
-        #7655d6 0%,
-        #e9e2ff 0%,
-        #e9e2ff 100%
+        var(--brand) 0%,
+        var(--brand) 0%,
+        var(--surface-band) 0%,
+        var(--surface-band) 100%
     );
     display: flex;
     align-items: center;
@@ -1573,7 +1573,7 @@ align-items: center;
     content: "";
     position: absolute;
     inset: 16px;
-    background: #ffffff;
+    background: var(--surface-card);
     border-radius: 50%;
 }
 
@@ -1582,7 +1582,7 @@ align-items: center;
     z-index: 1;
     font-size: 36px;
     font-weight: 700;
-    color: #39217a;
+    color: var(--brand-deep);
 }
 
 
@@ -1595,7 +1595,7 @@ align-items: center;
 
 .profile-consent-controls p {
     font-size: 14px;
-    color: #625c73;
+    color: var(--muted);
     margin: 0 0 6px;
 }
 
@@ -1603,7 +1603,7 @@ align-items: center;
     background: none;
     border: none;
     padding: 0;
-    color: #c44b4b;
+    color: var(--danger-ink);
     font-family: inherit;
     font-size: 13px;
     text-decoration: underline;
@@ -1611,7 +1611,7 @@ align-items: center;
 }
 
 #profile-withdraw-consent:hover {
-    color: #922d2d;
+    color: var(--danger-ink);
 }
 
 @media (max-width: 600px) {
@@ -1636,7 +1636,7 @@ align-items: center;
 }
 
 .profile-overall-caption {
-    color: #625c73;
+    color: var(--muted);
     font-size: 13px;
 }
 
@@ -1652,7 +1652,7 @@ align-items: center;
 .profile-in-progress > h2,
 .profile-completed > h2,
 .profile-recommended > h2 {
-    color: #21154a;
+    color: var(--brand-deep);
     font-size: 24px;
     font-weight: 700;
     margin-bottom: 20px;
@@ -1668,14 +1668,14 @@ align-items: center;
 }
 
 .profile-course-card {
-    background: #ffffff;
+    background: var(--surface-card);
     border-radius: 16px;
     padding: 24px;
-    box-shadow: 0 3px 12px rgba(33, 21, 74, 0.06);
+    box-shadow: 0 3px 12px color-mix(in srgb, var(--brand-deep) 6%, transparent);
 }
 
 .profile-course-card h3 {
-    color: #21154a;
+    color: var(--brand-deep);
     font-size: 18px;
     margin: 0 0 12px;
 }
@@ -1691,7 +1691,7 @@ align-items: center;
 /* Profile course card details */
 
 .profile-course-card p {
-    color: #625c73;
+    color: var(--muted);
     font-size: 14px;
     margin: 0 0 16px;
 }
@@ -1705,28 +1705,28 @@ align-items: center;
     border: none;
     border-radius: 10px;
     overflow: hidden;
-    background: #e9e2ff;
+    background: var(--surface-band);
 }
 
 .profile-course-card progress::-webkit-progress-bar {
-    background: #e9e2ff;
+    background: var(--surface-band);
     border-radius: 10px;
 }
 
 .profile-course-card progress::-webkit-progress-value {
-    background: #7655d6;
+    background: var(--brand);
     border-radius: 10px;
 }
 
 .profile-course-card progress::-moz-progress-bar {
-    background: #7655d6;
+    background: var(--brand);
     border-radius: 10px;
 }
 
 .profile-course-card a {
     display: inline-block;
-    background: #7655d6;
-    color: #ffffff;
+    background: var(--brand);
+    color: var(--surface-card);
     padding: 10px 20px;
     border-radius: 8px;
     font-size: 14px;
@@ -1735,14 +1735,14 @@ align-items: center;
 }
 
 .profile-course-card a:hover {
-    background: #5938b3;
+    background: var(--brand-hover);
 }
 
 
 /* Recommended courses */
 
 .profile-recommended {
-    border-top: 1px solid #b9b3d2;
+    border-top: 1px solid var(--border-strong);
     padding-top: 36px;
     margin-top: 48px;
 }
@@ -1779,7 +1779,7 @@ align-items: center;
 }
 
 .student-nav-toggle:focus-visible {
-    outline: 2px solid #ffffff;
+    outline: 2px solid var(--surface-card);
     outline-offset: 3px;
 }
 
@@ -1790,10 +1790,10 @@ align-items: center;
     z-index: 1000;
     min-width: 170px;
     padding: 8px;
-    background: #ffffff;
-    border: 1px solid #e9e2f5;
+    background: var(--surface-card);
+    border: 1px solid var(--border);
     border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(40, 25, 75, 0.12);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--brand-deep) 12%, transparent);
 }
 
 .student-nav-menu[hidden] {
@@ -1807,17 +1807,17 @@ align-items: center;
     border-radius: 8px;
     font-size: 14px;
     text-decoration: none;
-    color: #302547;
+    color: var(--ink);
 }
 
 .student-nav-menu a:hover,
 .student-nav-menu a:focus-visible {
-    background: #f0ebff;
-    color: #6543c0;
+    background: var(--brand-soft);
+    color: var(--brand-accent);
 }
 
 .student-nav-disabled {
-    color: #9993a5;
+    color: var(--muted);
     cursor: not-allowed;
 }
 
@@ -1833,21 +1833,21 @@ align-items: center;
     border: none;
     border-radius: 24px;
 
-    background-color: #263b80;
+    background-color: var(--brand);
     color: white;
     font: inherit;
     font-weight: 600;
 
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--ink) 15%, transparent);
 }
 
 .student-help-button:hover {
-    background-color: #1b2d66;
+    background-color: var(--brand-hover);
 }
 
 .student-help-button:focus-visible {
-    outline: 3px solid #f5b942;
+    outline: 3px solid var(--attention-ink);
     outline-offset: 3px;
 }
 
@@ -1866,10 +1866,10 @@ align-items: center;
 
     padding: 24px;
     background-color: white;
-    color: #222;
-    border: 1px solid #ddd;
+    color: var(--ink);
+    border: 1px solid var(--border);
     border-radius: 12px;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 24px color-mix(in srgb, var(--ink) 15%, transparent);
 }
 
 .student-help-panel[hidden] {
@@ -1903,7 +1903,7 @@ align-items: center;
 .contact-page {
     min-height: 80vh;
     padding: 60px 20px;
-    background-color: #f7f8fa;
+    background-color: var(--surface-page);
 }
 
 .contact-container {
@@ -1911,7 +1911,7 @@ align-items: center;
     margin: 0 auto;
     padding: 32px;
     background-color: white;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border);
     border-radius: 12px;
 }
 
@@ -1936,7 +1936,7 @@ align-items: center;
 .contact-container textarea {
     width: 100%;
     padding: 12px;
-    border: 1px solid #aaa;
+    border: 1px solid var(--border-strong);
     border-radius: 6px;
     font: inherit;
     box-sizing: border-box;
@@ -1945,14 +1945,14 @@ align-items: center;
 .contact-container input:focus-visible,
 .contact-container select:focus-visible,
 .contact-container textarea:focus-visible {
-    outline: 2px solid #263b80;
+    outline: 2px solid var(--brand-accent);
     outline-offset: 2px;
 }
 
 .contact-container button {
     margin-top: 12px;
     padding: 12px 20px;
-    background-color: #263b80;
+    background-color: var(--brand);
     color: white;
     border: none;
     border-radius: 6px;
@@ -1962,12 +1962,12 @@ align-items: center;
 }
 
 .contact-container button:hover {
-    background-color: #1b2d66;
+    background-color: var(--brand-hover);
 }
 
 #contact-feedback:not(:empty) {
     padding: 12px;
-    border: 1px solid #aaa;
+    border: 1px solid var(--border-strong);
     border-radius: 6px;
     margin-bottom: 20px;
 }
