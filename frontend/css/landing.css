@@ -47,7 +47,7 @@ main > section > h2 {
 
 .btn-primary {
     background-color: var(--brand);
-    color: #FFFFFF;
+    color: var(--surface-card);
 }
 
 .btn-primary:hover {

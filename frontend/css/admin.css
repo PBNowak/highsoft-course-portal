@@ -112,7 +112,7 @@
    look and the screen reader state in sync automatically */
 .toggle-btn[aria-pressed="true"] {
     background-color: var(--brand);
-    color: #FFFFFF;
+    color: var(--surface-card);
     font-weight: 600;
 }
 
@@ -224,7 +224,7 @@
     gap: 10px;
     padding: 8px 16px;
     background-color: var(--brand-deep);
-    color: #FFFFFF;
+    color: var(--surface-card);
     border-radius: 999px;
     font-weight: 600;
     text-decoration: none;
