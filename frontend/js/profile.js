@@ -210,65 +210,83 @@ document.getElementById("profile-progress-circle").style.background =
         var(--surface-band) ${overallProgress}% 100%
     )`;
 
-Highcharts.chart("profile-progress-chart", {
-    chart: {
-        type: "column",
-        backgroundColor: "transparent",
-        height: 250
-    },
+// Draw the progress chart using the current theme colours
+function renderProgressChart() {
+    const themeColors = getComputedStyle(document.documentElement);
 
-    title: {
-        text: null
-    },
+    Highcharts.chart("profile-progress-chart", {
+        chart: {
+            type: "column",
+            backgroundColor: "transparent",
+            height: 250
+        },
 
-    credits: {
-        enabled: false
-    },
-
-    legend: {
-        enabled: false
-    },
-
-    xAxis: {
-        categories: startedCourses.map(course => course.title),
-        labels: {
-            style: {
-                fontSize: "12px"
-            }
-        }
-    },
-
-    yAxis: {
-        min: 0,
-        max: 100,
         title: {
             text: null
         },
-        labels: {
-            format: "{value}%"
-        }
-    },
 
-    tooltip: {
-        pointFormat: "<b>{point.y}% completed</b>"
-    },
+        credits: {
+            enabled: false
+        },
 
-    plotOptions: {
-        column: {
-            borderRadius: 6,
-            maxPointWidth: 65
-        }
-    },
+        legend: {
+            enabled: false
+        },
 
-    series: [{
-        name: "Progress",
-        // Read the brand colour from the CSS variables in style.css
-        color: getComputedStyle(document.documentElement).getPropertyValue("--brand").trim(),
-        data: startedCourses.map(course => course.progress_percent)
-    }]
-});
+        xAxis: {
+            categories: startedCourses.map(course => course.title),
+            lineColor: themeColors.getPropertyValue("--border-strong").trim(),
+            labels: {
+                style: {
+                    fontSize: "12px",
+                    color: themeColors.getPropertyValue("--ink").trim()
+                }
+            }
+        },
 
-withdrawButton.hidden = !consent.consent_given;
+        yAxis: {
+            min: 0,
+            max: 100,
+            gridLineColor: themeColors.getPropertyValue("--border").trim(),
+            title: {
+                text: null
+            },
+            labels: {
+                format: "{value}%",
+                style: {
+                    color: themeColors.getPropertyValue("--muted").trim()
+                }
+            }
+        },
+
+        tooltip: {
+            pointFormat: "<b>{point.y}% completed</b>",
+            backgroundColor: themeColors.getPropertyValue("--surface-card").trim(),
+            style: {
+                color: themeColors.getPropertyValue("--ink").trim()
+            }
+        },
+
+        plotOptions: {
+            column: {
+                borderRadius: 6,
+                maxPointWidth: 65
+            }
+        },
+
+        series: [{
+            name: "Progress",
+            color: themeColors.getPropertyValue("--brand").trim(),
+            data: startedCourses.map(course => course.progress_percent)
+        }]
+    });
+}
+
+// Display the chart when the page loads
+renderProgressChart();
+
+// Redraw the chart when the theme changes
+document.addEventListener("themeChanged", renderProgressChart);
 withdrawButton.addEventListener("click", async () => {
     const confirmed = window.confirm(
         "Are you sure you want to withdraw consent? " +

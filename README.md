@@ -391,6 +391,29 @@ The project has no real login system. Instead, all student pages show the demo u
 - When logged out, the button says "Log in", My profile is hidden, and the landing page shows "New to Highcharts?" instead of Kari's courses
 - The admin page has a switch back to the student view
 
+### Light and Dark Mode
+
+- Light and dark mode available across all eight implemented pages,
+  including the student and admin views.
+- Theme colours based on the Highsoft brand palette.
+- User theme preference saved locally using localStorage.
+- Theme preference maintained when navigating between pages
+  and refreshing the browser.
+- Keyboard-accessible theme toggle with an accessible
+  pressed state.
+- Highcharts visualisations automatically adapt to the
+  selected theme without requiring a page refresh.
+- Forms, buttons, navigation and help components adapt
+  to both themes.
+
+### Theme Testing
+
+- Tested light and dark mode across all eight pages.
+- Verified theme persistence and keyboard navigation.
+- Tested chart updates, tooltips and admin chart sorting.
+- Verified existing lesson, contact and help functionality.
+- Checked the browser console for new errors.
+
 ## Next Steps
 
 - Store course and lesson duration as minutes for accurate sorting and filtering.

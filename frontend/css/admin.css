@@ -241,7 +241,19 @@
     opacity: 0.8;
 }
 
+/* Dark mode view switch */
+[data-theme="dark"] header nav .view-switch {
+    background-color: var(--brand-deep);
+    color: var(--surface-card);
+}
 
+[data-theme="dark"] header nav .view-switch:hover {
+    background-color: var(--brand);
+}
+
+[data-theme="dark"] .view-switch-hint {
+    opacity: 1;
+}
 
 /* ============================================================
    6. STUDENT DETAILS
