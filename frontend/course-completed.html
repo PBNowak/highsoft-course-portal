@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="js/theme.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Course Completed | Highsoft Course Portal</title>
@@ -24,6 +25,14 @@
             <li><a href="contact.html">Contact</a></li>
         </ul>
 
+        <button type="button"
+        class="theme-toggle"
+        onclick="toggleTheme()"
+        aria-label="Dark mode"
+        aria-pressed="false">
+    <span class="theme-moon" aria-hidden="true">☾</span>
+    <span class="theme-sun" aria-hidden="true">☀</span>
+</button>
         <div class="student-nav-dropdown">
     <button type="button"
             class="login-btn student-nav-toggle"

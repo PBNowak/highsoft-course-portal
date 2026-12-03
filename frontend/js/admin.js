@@ -154,12 +154,8 @@ function formatDate(dateText) {
 // --- Top courses chart ---
 // mode is "started", "highest" or "lowest"
 function showCoursesChart(mode) {
-    // [...adminCourses] makes a copy, because sort() changes the list it sorts.
-    // Without the copy, the original order would be lost.
     const sorted = [...adminCourses];
 
-    // sort() compares two courses (a and b) at a time.
-    // b - a = biggest first, a - b = smallest first.
     if (mode === "started") {
         sorted.sort((a, b) => b.students_started - a.students_started);
     } else if (mode === "highest") {
@@ -168,47 +164,81 @@ function showCoursesChart(mode) {
         sorted.sort((a, b) => a.avg_completion - b.avg_completion);
     }
 
-    // Most started shows a count, the other two show a percentage
     const isCount = mode === "started";
 
-    // map() turns each course into one value: a list of titles and a list of numbers
     const titles = sorted.map(course => course.title);
-    const values = sorted.map(course => isCount ? course.students_started : course.avg_completion);
+    const values = sorted.map(course =>
+        isCount ? course.students_started : course.avg_completion
+    );
 
-    // AI-assisted (Claude): suggested getComputedStyle to read the CSS color
-    // Highcharts can't read CSS variables, so we read the real color value
-    // from :root in style.css. Then the chart always matches the palette.
-    const brandColor = getComputedStyle(document.documentElement)
-        .getPropertyValue("--brand").trim();
+    // Read the current theme colours from style.css
+    const themeColors = getComputedStyle(document.documentElement);
 
-     // AI-assisted (Claude): drafted the Highcharts settings
-     // Highcharts.chart(id of the div, settings)
     Highcharts.chart("courses-chart", {
         chart: {
             type: "column",
             backgroundColor: "transparent",
             style: { fontFamily: "IBM Plex Sans, sans-serif" }
         },
-        title: { text: null },              // the <h2> in the HTML is the title
-        xAxis: { categories: titles },
+
+        title: { text: null },
+
+        xAxis: {
+            categories: titles,
+            lineColor: themeColors.getPropertyValue("--border-strong").trim(),
+            labels: {
+                style: {
+                    color: themeColors.getPropertyValue("--ink").trim()
+                }
+            }
+        },
+
         yAxis: {
-            title: { text: isCount ? "Students started" : "Average completion (%)" },
+            title: {
+                text: isCount ? "Students started" : "Average completion (%)",
+                style: {
+                    color: themeColors.getPropertyValue("--muted").trim()
+                }
+            },
+            labels: {
+                style: {
+                    color: themeColors.getPropertyValue("--muted").trim()
+                }
+            },
+            gridLineColor: themeColors.getPropertyValue("--border").trim(),
             allowDecimals: false,
-            max: isCount ? null : 100        // percentages always go up to 100
+            max: isCount ? null : 100
         },
-        legend: { enabled: false },          // only one series, so no legend needed
+
+        legend: { enabled: false },
+
         tooltip: {
-            valueSuffix: isCount ? " students" : "%"
+            valueSuffix: isCount ? " students" : "%",
+            backgroundColor: themeColors.getPropertyValue("--surface-card").trim(),
+            style: {
+                color: themeColors.getPropertyValue("--ink").trim()
+            }
         },
+
         series: [{
             name: isCount ? "Students started" : "Average completion",
             data: values,
-            color: brandColor,
+            color: themeColors.getPropertyValue("--brand").trim(),
             borderRadius: 4
         }]
     });
 }
 
+// Redraw the chart when the theme changes
+document.addEventListener("themeChanged", () => {
+    const activeButton = document.querySelector(
+        '.toggle-btn[aria-pressed="true"]'
+    );
+
+    if (activeButton) {
+        showCoursesChart(activeButton.dataset.mode);
+    }
+});
 
 // --- Chart buttons ---
 // querySelectorAll finds ALL elements with the class, forEach gives each one a click listener

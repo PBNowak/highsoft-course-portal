@@ -287,29 +287,83 @@ lessons.forEach((item, index) => {
     }
 });
 // Interactive chart example
-Highcharts.chart("chart-example", {
-    chart: {
-        type: "column"
-    },
-    title: {
-        text: "Monthly Website Visitors"
-    },
-    xAxis: {
-        categories: ["January", "February", "March", "April"]
-    },
-    yAxis: {
+function renderLessonChart() {
+    const themeColors = getComputedStyle(document.documentElement);
+
+    Highcharts.chart("chart-example", {
+        chart: {
+            type: "column",
+            backgroundColor: "transparent",
+            style: {
+                fontFamily: "IBM Plex Sans, sans-serif"
+            }
+        },
+
         title: {
-            text: "Number of visitors"
+            text: "Monthly Website Visitors",
+            style: {
+                color: themeColors.getPropertyValue("--ink").trim()
+            }
+        },
+
+        xAxis: {
+            categories: ["January", "February", "March", "April"],
+            lineColor: themeColors.getPropertyValue("--border-strong").trim(),
+            labels: {
+                style: {
+                    color: themeColors.getPropertyValue("--ink").trim()
+                }
+            }
+        },
+
+        yAxis: {
+            title: {
+                text: "Number of visitors",
+                style: {
+                    color: themeColors.getPropertyValue("--muted").trim()
+                }
+            },
+            labels: {
+                style: {
+                    color: themeColors.getPropertyValue("--muted").trim()
+                }
+            },
+            gridLineColor: themeColors.getPropertyValue("--border").trim()
+        },
+
+        legend: {
+            itemStyle: {
+                color: themeColors.getPropertyValue("--ink").trim()
+            },
+            itemHoverStyle: {
+                color: themeColors.getPropertyValue("--brand").trim()
+            }
+        },
+
+        tooltip: {
+            backgroundColor: themeColors.getPropertyValue("--surface-card").trim(),
+            style: {
+                color: themeColors.getPropertyValue("--ink").trim()
+            }
+        },
+
+        series: [{
+            name: "Visitors",
+            color: themeColors.getPropertyValue("--brand").trim(),
+            data: [120, 180, 150, 230]
+        }],
+
+        credits: {
+            enabled: false
         }
-    },
-    series: [{
-        name: "Visitors",
-        data: [120, 180, 150, 230]
-    }],
-    credits: {
-        enabled: false
-    }
-});
+    });
+}
+
+// Display the chart when the page loads
+renderLessonChart();
+
+// Redraw the chart when the theme changes
+document.addEventListener("themeChanged", renderLessonChart);
 // Check the student's practice answer
 const checkPracticeButton = document.getElementById("check-practice-answer");
 
