@@ -1,8 +1,21 @@
-/* =========================
+/* ============================================================
    COURSE DETAIL PAGE
-   ========================= */
+   Used by: course-detail.html
+   Loads after style.css
 
-/*  top section */
+   Contents:
+     1. TOP SECTION (image, title, level, meta)
+     2. WHAT YOU'LL LEARN AND ABOUT
+     3. COURSE CONTENT (lesson list)
+     4. START COURSE AND CONSENT
+   ============================================================ */
+
+
+/* ============================================================
+   1. TOP SECTION
+   ============================================================ */
+
+/* Course detail - top section */
 .course-detail-top {
     display: flex;
     align-items: center;
@@ -51,6 +64,10 @@
     margin: 0;
 }
 
+/* ============================================================
+   2. WHAT YOU'LL LEARN AND ABOUT
+   ============================================================ */
+
 /* Course detail - learning and about sections */
 .course-detail-sections {
     display: grid;
@@ -74,6 +91,10 @@
     margin-bottom: 16px;
     line-height: 1.5;
 }
+
+/* ============================================================
+   3. COURSE CONTENT
+   ============================================================ */
 
 /* Course detail - content section */
 .course-content {
@@ -111,6 +132,10 @@ align-items: center;
     white-space: nowrap;
     margin-left: 16px;
 }
+
+/* ============================================================
+   4. START COURSE AND CONSENT
+   ============================================================ */
 
 /* Course detail - Start Course button */
 .course-actions {

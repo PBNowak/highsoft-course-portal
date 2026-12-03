@@ -1,6 +1,11 @@
-/* =========================
-Course Completed page
-   ========================= */
+/* ============================================================
+   COURSE COMPLETED PAGE
+   Used by: course-completed.html
+   Loads after style.css
+
+   Contents:
+     1. COMPLETION CARD (icon, stats, confirmation, buttons)
+   ============================================================ */
 
 .completion-page {
     min-height: 75vh;

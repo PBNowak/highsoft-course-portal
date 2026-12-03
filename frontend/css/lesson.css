@@ -1,8 +1,30 @@
-/* =========================
+/* ============================================================
    LESSON PAGE
-   ========================= */
-   
-   /* Lesson page layout */
+   Used by: lesson.html
+   Loads after style.css
+
+   Contents:
+     1. LAYOUT
+     2. SIDEBAR LINKS
+     3. CONSENT AND COMPLETION
+     4. PREVIOUS AND NEXT BUTTONS
+     5. HELP AND PRACTICE
+     6. PROGRESS HEADER
+     7. SIDEBAR (HI-FI DESIGN)
+     8. CONTENT AND PRACTICE (HI-FI DESIGN)
+     9. TABS: PRACTICE, NOTES AND HELP
+     10. BUTTONS AND NOTES PANEL
+
+   Sections 6-10 were added later for the hi-fi design.
+   They override some rules in sections 1-5, so keep the order.
+   ============================================================ */
+
+
+/* ============================================================
+   1. LAYOUT
+   ============================================================ */
+
+/* Lesson page layout */
 
 .lesson-page {
     max-width: 1200px;
@@ -32,6 +54,10 @@
         grid-template-columns: 1fr;
     }
 }
+/* ============================================================
+   2. SIDEBAR LINKS
+   ============================================================ */
+
 /* Lesson sidebar links */
 
 #lesson-navigation {
@@ -60,6 +86,10 @@
 #lesson-navigation a.completed {
     color: var(--success-ink);
 }
+/* ============================================================
+   3. CONSENT AND COMPLETION
+   ============================================================ */
+
 /* Lesson progress consent */
 
 .progress-consent {
@@ -146,6 +176,10 @@
     color: var(--muted);
     cursor: not-allowed;
 }
+/* ============================================================
+   4. PREVIOUS AND NEXT BUTTONS
+   ============================================================ */
+
 /* Previous and Next lesson buttons */
 
 .lesson-buttons {
@@ -179,6 +213,10 @@
     outline: 3px solid var(--brand-accent);
     outline-offset: 3px;
 }
+/* ============================================================
+   5. HELP AND PRACTICE
+   ============================================================ */
+
 /* Lesson help section */
 .lesson-help {
     margin-top: 24px;
@@ -250,7 +288,11 @@
     line-height: 1.6;
 }
 
-   /*  horizontal progress header */
+/* ============================================================
+   6. PROGRESS HEADER
+   ============================================================ */
+
+/* Lesson page - horizontal progress header */
 .lesson-header {
     display: flex;
     align-items: center;
@@ -280,6 +322,10 @@
     color: var(--brand-deep);
     white-space: nowrap;
 }
+
+/* ============================================================
+   7. SIDEBAR (HI-FI DESIGN)
+   ============================================================ */
 
 /* Lesson page - sidebar styling */
 .lesson-sidebar {
@@ -350,6 +396,10 @@
     padding-bottom: 24px;
     margin-bottom: 28px;
 }
+
+/* ============================================================
+   8. CONTENT AND PRACTICE (HI-FI DESIGN)
+   ============================================================ */
 
 /* Lesson page - content headings */
 .lesson-main h1 {
@@ -427,6 +477,10 @@
 .lesson-page .progress-consent {
     display: none;
 }
+
+/* ============================================================
+   9. TABS: PRACTICE, NOTES AND HELP
+   ============================================================ */
 
 /* Lesson page - Practice and Notes tabs */
 .lesson-tabs {
@@ -530,6 +584,10 @@
 .lesson-notes[hidden] {
     display: none;
 }
+
+/* ============================================================
+   10. BUTTONS AND NOTES PANEL
+   ============================================================ */
 
 /* Lesson page - consistent purple buttons */
 .lesson-page #check-practice-answer,

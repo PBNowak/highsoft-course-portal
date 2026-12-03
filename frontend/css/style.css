@@ -5,15 +5,19 @@
      2. BASE (reset, body, layout, text)
      3. HEADER & NAV
      4. BUTTONS
-     5. SEARCH & FILTERS
-     6. COURSE CARDS
-     7. FOOTER
+     5. STUDENT MENU (dropdown in the header)
+     6. LIGHT AND DARK MODE TOGGLE
+     7. SEARCH & FILTERS
+     8. COURSE CARDS
+     9. FOOTER
+    10. HELP BUTTON AND FAQ PANEL
+
+   Shared by every page. Page-specific styles are in their own files:
+   landing.css, lesson.css, course-detail.css, course-completed.css,
+   profile.css, contact.css and admin.css
    ============================================================ */
 
 
-/* ============================================================
-   1. COLORS  (built on the Highcharts brand kit)
-   ============================================================ */
 /* ============================================================
    1. COLORS  (built on the Highcharts brand kit)
    ============================================================ */
@@ -108,6 +112,7 @@
 [data-theme="dark"] .footer-bottom {
     border-top-color: var(--border-strong);
 }
+
 
 /* ============================================================
    2. BASE
@@ -328,7 +333,118 @@ header nav a:hover {
 
 
 /* ============================================================
-   5. SEARCH & FILTERS
+   5. STUDENT MENU (dropdown in the header)
+   ============================================================ */
+
+/* Student navigation dropdown */
+.student-nav-dropdown {
+    position: relative;
+}
+
+.student-nav-toggle {
+    cursor: pointer;
+    font: inherit;
+    appearance: none;
+    border: none;
+    outline: none;
+}
+
+.student-nav-toggle:focus-visible {
+    outline: 2px solid var(--surface-card);
+    outline-offset: 3px;
+}
+
+.student-nav-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 1000;
+    min-width: 170px;
+    padding: 8px;
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--brand-deep) 12%, transparent);
+}
+
+.student-nav-menu[hidden] {
+    display: none;
+}
+
+.student-nav-menu a,
+.student-nav-disabled {
+    display: block;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.student-nav-menu a:hover,
+.student-nav-menu a:focus-visible {
+    background: var(--brand-soft);
+    color: var(--brand-accent);
+}
+
+.student-nav-disabled {
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   6. LIGHT AND DARK MODE TOGGLE
+   ============================================================ */
+
+/* Light and dark mode toggle */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    background-color: var(--surface-card);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.theme-toggle:hover {
+    background-color: var(--surface-band);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--brand-accent);
+    outline-offset: 3px;
+}
+
+/* Theme toggle icons */
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    font-size: 24px;
+}
+
+.theme-sun {
+    display: none;
+}
+
+[data-theme="dark"] .theme-moon {
+    display: none;
+}
+
+[data-theme="dark"] .theme-sun {
+    display: inline;
+}
+
+
+/* ============================================================
+   7. SEARCH & FILTERS
    ============================================================ */
 
 /* --- Toolbar: search + filters on one row --- */
@@ -431,7 +547,7 @@ header nav a:hover {
 
 
 /* ============================================================
-   6. COURSE CARDS
+   8. COURSE CARDS
    ============================================================ */
 
 /* --- Results header: heading + course count --- */
@@ -552,7 +668,7 @@ header nav a:hover {
 
 
 /* ============================================================
-   7. FOOTER
+   9. FOOTER
    ============================================================ */
 
 /* --- Footer bar --- */
@@ -612,62 +728,10 @@ header nav a:hover {
     }
 }
 
-/* Student navigation dropdown */
-.student-nav-dropdown {
-    position: relative;
-}
 
-.student-nav-toggle {
-    cursor: pointer;
-    font: inherit;
-    appearance: none;
-    border: none;
-    outline: none;
-}
-
-.student-nav-toggle:focus-visible {
-    outline: 2px solid var(--surface-card);
-    outline-offset: 3px;
-}
-
-.student-nav-menu {
-    position: absolute;
-    top: calc(100% + 10px);
-    right: 0;
-    z-index: 1000;
-    min-width: 170px;
-    padding: 8px;
-    background: var(--surface-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--brand-deep) 12%, transparent);
-}
-
-.student-nav-menu[hidden] {
-    display: none;
-}
-
-.student-nav-menu a,
-.student-nav-disabled {
-    display: block;
-    padding: 11px 14px;
-    border-radius: 8px;
-    font-size: 14px;
-    text-decoration: none;
-    color: var(--ink);
-}
-
-.student-nav-menu a:hover,
-.student-nav-menu a:focus-visible {
-    background: var(--brand-soft);
-    color: var(--brand-accent);
-}
-
-.student-nav-disabled {
-    color: var(--muted);
-    cursor: not-allowed;
-}
-
+/* ============================================================
+   10. HELP BUTTON AND FAQ PANEL
+   ============================================================ */
 
 /* Floating student help button */
 .student-help-button {
@@ -744,49 +808,4 @@ header nav a:hover {
     font-weight: 600;
     text-decoration: underline;
     color: var(--brand);
-}
-
-/* Light and dark mode toggle */
-.theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 14px;
-    background-color: var(--surface-card);
-    color: var(--ink);
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 16px;
-    cursor: pointer;
-    transition: background-color 0.15s;
-}
-
-.theme-toggle:hover {
-    background-color: var(--surface-band);
-}
-
-.theme-toggle:focus-visible {
-    outline: 3px solid var(--brand-accent);
-    outline-offset: 3px;
-}
-
-/* Theme toggle icons */
-.theme-toggle {
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    font-size: 24px;
-}
-
-.theme-sun {
-    display: none;
-}
-
-[data-theme="dark"] .theme-moon {
-    display: none;
-}
-
-[data-theme="dark"] .theme-sun {
-    display: inline;
 }
