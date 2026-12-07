@@ -1,0 +1,299 @@
+/* ============================================================
+   MOBILE
+   Used by: every page except admin
+   Loads last, so these rules can adjust the other stylesheets.
+   One breakpoint: 768px (phones and small tablets)
+
+   Contents:
+     1. MENU BUTTON (hidden on desktop)
+     2. PAGE AND TEXT
+     3. TOUCH TARGETS
+     4. HEADER AND MOBILE MENU
+     5. COURSE LIST
+     6. COURSE DETAIL
+     7. LESSON PAGE
+     8. PROFILE
+     9. HELP BUTTON
+     10. Landing page
+   ============================================================ */
+
+/* ----------------------------------
+ 1. Menu button: only shown on mobile 
+ ------------------------------------------ */
+.nav-toggle {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    /* --------------------------------------
+             2. Page and text 
+    ------------------------------------------- */
+    main {
+        margin: 24px auto;
+        padding: 0 16px;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-top: 32px;
+    }
+
+    /* 16px in form fields stops iPhone from zooming in */
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+
+    /* ---------------------------------------
+     3. Touch targets: at least 44px (WCAG 2.2) 
+     -------------------------------------------- */
+    button,
+    select,
+    input[type="text"],
+    input[type="search"],
+    .login-btn,
+    .course-button {
+        min-height: 44px;
+    }
+
+    /* --------------------------------------------
+             4. Header and mobile menu 
+    --------------------------------------------- */
+    header {
+        padding: 12px 16px;
+    }
+
+    header nav {
+        gap: 8px;
+    }
+
+    /* Logo on the left, the buttons are pushed to the right */
+    .nav-logo {
+        margin-right: auto;
+    }
+
+    /* Only the profile icon is shown, the name is kept for screen readers */
+    .demo-user-name {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .login-btn {
+        padding: 6px;
+    }
+
+        /* The profile menu: full width under the header, so it never goes off screen */
+    .student-nav-menu {
+        position: fixed;
+        top: 111px;
+        left: 16px;
+        right: 16px;
+        min-width: 0;
+    }
+
+    .student-nav-menu a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+
+    .theme-toggle,
+    .nav-toggle {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* Same look as the dark mode button */
+    .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        background-color: var(--surface-card);
+        color: var(--ink);
+        border: 1px solid var(--border-strong);
+        border-radius: 999px;
+        font-size: 22px;
+        cursor: pointer;
+    }
+
+    /* The links are hidden until the menu button is pressed.
+       Only on pages that have a menu button (not admin). */
+    header nav:has(.nav-toggle) ul {
+        display: none;
+        order: 10;          /* puts the menu on its own row under the header */
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        margin: 8px 0 0;
+    }
+
+    header nav:has(.nav-toggle) ul.is-open {
+        display: flex;
+    }
+
+    header nav ul a {
+        display: block;
+        padding: 12px 0;
+        font-size: 18px;
+    }
+
+    /* -------------------------------
+            5. Course list 
+    ------------------------------------ */
+    .course-search {
+        flex: 1 1 100%;
+        max-width: none;
+    }
+
+    .course-filters {
+        width: 100%;
+    }
+
+    .course-filters select {
+        flex: 1 1 auto;
+    }
+
+    .course-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .course-image {
+        height: 160px;
+    }
+
+    /* ---------------------------
+             6. Course detail
+    ---------------------------------- */
+    .course-detail-top {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .course-detail-sections {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    /* Start course stays at the bottom of the screen while scrolling */
+    .course-actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 10;
+        max-width: none;
+        margin: 32px -16px 0;
+        padding: 16px;
+        border: none;
+        border-top: 1px solid var(--border);
+        background-color: var(--surface-card);
+    }
+
+    #start-course-btn {
+        width: 100%;
+    }
+
+    /* ---------------------------
+             7. Lesson page 
+     --------------------------- */
+    .lesson-page {
+        padding: 16px;
+    }
+
+    .lesson-header {
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .lesson-sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-strong);
+        padding: 0 0 16px;
+    }
+
+    /* Previous and Next stay at the bottom of the screen */
+    .lesson-buttons {
+        position: sticky;
+        bottom: 0;
+        z-index: 10;
+        margin: 24px -16px 0;
+        padding: 12px 16px;
+        background-color: var(--surface-page);
+        border-top: 1px solid var(--border);
+    }
+
+    .lesson-buttons button {
+        flex: 1;
+    }
+
+    /* -----------------------------------
+             8. Profile 
+    -------------------------------------- */
+    .profile-page {
+        padding: 24px 16px 48px;
+    }
+
+    /* ----------------------------
+             9. Help button 
+      ------------------------------- */
+    /* Smaller, so it covers less */
+    /* Small round "?" button instead of "Need help?" */
+    .student-help-button {
+        right: 16px;
+        bottom: 16px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border-radius: 50%;
+        font-size: 0;            /* hides "Need help?" (the aria-label still says what it does) */
+    }
+
+    .student-help-button::before {
+        content: "?";
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    /* Moved up on the course page, so it doesn't cover Start course */
+    body:has(.course-actions) .student-help-button {
+        bottom: 96px;
+    }
+
+    /* The lesson page already has its own Help tab */
+    body:has(.lesson-page) .student-help-button {
+        display: none;
+    }
+}
+
+    /* ----------------------------
+             10. Landing page 
+     ----------------------------- */
+
+    /* Continue where you left off: one card per row, never wider than the screen */
+    .continue-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* This week's courses: swipeable carousel */
+    .week-courses .course-grid {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;   /* the cards snap into place */
+        margin-left: -16px;
+        margin-right: -16px;
+        padding: 0 16px 12px;
+    }
+
+    .week-courses .course-card {
+        flex: 0 0 80%;                   /* 80% wide, so the next card peeks in */
+        scroll-snap-align: start;
+    }
