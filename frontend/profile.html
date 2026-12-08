@@ -126,6 +126,18 @@
         </section>
 
     </div>
+
+    <!-- Confirm before withdrawing consent (opened from profile.js) -->
+    <dialog id="withdraw-dialog" class="confirm-dialog" aria-labelledby="withdraw-dialog-title">
+          <h2 id="withdraw-dialog-title">Withdraw consent?</h2>
+          <p>All your saved lesson progress and notes will be permanently deleted. This can't be undone.</p>
+          <div class="confirm-dialog-actions">
+              <button type="button" id="withdraw-cancel" class="dialog-btn-secondary">Cancel</button>
+              <button type="button" id="withdraw-confirm" class="dialog-btn-danger">Delete my data</button>
+         </div>
+         <p id="withdraw-error" role="alert"></p>
+    </dialog>
+
 </main>
 
     <footer class="site-footer">

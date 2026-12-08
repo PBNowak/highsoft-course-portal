@@ -10,6 +10,8 @@
      4. CONSENT CONTROLS
      5. COURSES IN PROGRESS AND COMPLETED
      6. RECOMMENDED COURSES
+     7. WITHDRAW CONSENT DIALOG
+
    ============================================================ */
 
 
@@ -379,4 +381,68 @@
     display: inline-block;
     text-decoration: none;
     text-align: center;
+}
+
+/* ============================================================
+    7. WITHDRAW CONSENT DIALOG
+   ============================================================ */
+
+.confirm-dialog {
+    width: calc(100% - 32px);
+    max-width: 420px;
+    padding: 28px;
+    border: none;
+    border-radius: 16px;
+    background-color: var(--surface-card);
+    color: var(--ink);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--brand-deep) 12%, transparent);
+}
+
+/* The dark layer behind the dialog */
+.confirm-dialog::backdrop {
+    background-color: color-mix(in srgb, var(--band-dark) 70%, transparent);
+}
+
+.confirm-dialog h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    color: var(--brand-deep);
+}
+
+.confirm-dialog p {
+    margin: 0 0 20px;
+    line-height: 1.5;
+}
+
+.confirm-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.confirm-dialog button {
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dialog-btn-secondary {
+    background: none;
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+}
+
+.dialog-btn-danger {
+    background-color: var(--danger-ink);
+    border: none;
+    color: var(--surface-card);
+}
+
+#withdraw-error {
+    margin: 12px 0 0;
+    color: var(--danger-ink);
 }
