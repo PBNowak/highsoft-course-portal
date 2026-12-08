@@ -199,3 +199,14 @@ align-items: center;
     color: var(--muted);
     margin: 0 0 20px;
 }
+
+/* Link to the profile in the consent message */
+#course-consent-message a {
+    color: var(--brand-accent);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+#course-consent-message a:hover {
+    color: var(--brand);
+}
