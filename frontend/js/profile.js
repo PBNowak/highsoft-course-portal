@@ -287,6 +287,8 @@ renderProgressChart();
 
 // Redraw the chart when the theme changes
 document.addEventListener("themeChanged", renderProgressChart);
+// Show the withdraw button only when the student has given consent
+withdrawButton.hidden = !consent.consent_given;
 withdrawButton.addEventListener("click", async () => {
     const confirmed = window.confirm(
         "Are you sure you want to withdraw consent? " +
