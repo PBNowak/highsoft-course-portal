@@ -31,7 +31,7 @@ completeLessonButton.addEventListener("click", async () => {
 
         if (response.status === 403) {
             completionMessage.textContent =
-                "Please enable progress tracking and save your preference first.";
+                "Your progress isn't being saved. Tick \"Save my progress\" on the course page if you want to keep track.";
             return;
         }
 
