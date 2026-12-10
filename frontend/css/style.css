@@ -675,6 +675,11 @@ header nav a:hover {
     color: var(--danger-ink);
 }
 
+/* Dark mode: light badge with dark text, so the colours stay clear */
+[data-theme="dark"] .level-beginner     { background-color: var(--success-ink);   color: var(--surface-page); }
+[data-theme="dark"] .level-intermediate { background-color: var(--attention-ink); color: var(--surface-page); }
+[data-theme="dark"] .level-advanced     { background-color: var(--danger-ink);    color: var(--surface-page); }
+
 /* --- Title + description --- */
 .course-card h3 {
     margin: 0 0 8px;
