@@ -29,7 +29,7 @@
     border-radius: 50%;
     background-color: var(--success-bg);
     color: var(--success-ink);
-    font-size: 72px;
+    font-size: var(--text-display);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -52,7 +52,7 @@
     border: 1px solid var(--attention-ink);
     border-radius: 999px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--text-support);
 }
 
 .completion-confirmation::before {
@@ -79,7 +79,7 @@
 }
 
 .completion-stats strong {
-    font-size: 24px;
+    font-size: var(--text-h2);
     color: var(--brand-deep);
 }
 

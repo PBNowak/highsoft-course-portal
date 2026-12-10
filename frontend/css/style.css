@@ -45,6 +45,17 @@
     --success-bg:   #D1FAE5;  --success-ink:   #047857;
     --attention-bg: #FEF3C7;  --attention-ink: #B45309;
     --danger-bg:    #FEE2E2;  --danger-ink:    #B91C1C;
+
+    /* --- Font sizes (one scale for the whole site) --- */
+    --text-caption: 14px;   /* small labels, captions */
+    --text-support: 15px;   /* support text, meta */
+    --text-body:    17px;   /* body text, buttons */
+    --text-lead:    19px;   /* lead text under headings */
+    --text-h3:      24px;   /* h3, card titles */
+    --text-h2:      30px;   /* h2, section headings */
+    --text-h1:      40px;   /* h1, page headings */
+    --text-hero:    52px;   /* hero heading on the landing page */
+    --text-display: 72px;   /* big numbers */
 }
 
 /* --- Dark mode (Highsoft palette) --- */
@@ -127,6 +138,7 @@
 body {
     margin: 0;
     font-family: "IBM Plex Sans", sans-serif;
+    font-size: var(--text-body);
     background-color: var(--surface-page);
     color: var(--ink);
 }
@@ -140,10 +152,18 @@ main {
 
 /* --- Text --- */
 h1 {
-    font-size: 36px;
+    font-size: var(--text-h1);
     margin-top: 64px;
     margin-bottom: 12px;
     color: var(--brand-deep);
+}
+
+h2 {
+    font-size: var(--text-h2);
+}
+
+h3 {
+    font-size: var(--text-h3);
 }
 
 p {
@@ -169,7 +189,7 @@ main > p {
     gap: 16px;
     color: var(--ink);
     text-decoration: none;
-    font-size: 18px;
+    font-size: var(--text-lead);
     font-weight: 300;
     transition: color 0.15s;
 }
@@ -289,7 +309,7 @@ header nav a:hover {
     border: 1px solid var(--brand);
     border-radius: 4px;
     font-family: inherit;
-    font-size: 14px;
+    font-size: var(--text-support);
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.15s;
@@ -316,7 +336,7 @@ header nav a:hover {
     border: 1px solid var(--brand);
     border-radius: 4px;
     font-family: inherit;
-    font-size: 14px;
+    font-size: var(--text-support);
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.15s;
@@ -376,7 +396,7 @@ header nav a:hover {
     display: block;
     padding: 11px 14px;
     border-radius: 8px;
-    font-size: 14px;
+    font-size: var(--text-support);
     text-decoration: none;
     color: var(--ink);
 }
@@ -408,7 +428,7 @@ header nav a:hover {
     border: 1px solid var(--border-strong);
     border-radius: 999px;
     font-family: inherit;
-    font-size: 16px;
+    font-size: var(--text-body);
     cursor: pointer;
     transition: background-color 0.15s;
 }
@@ -427,7 +447,7 @@ header nav a:hover {
     width: 40px;
     height: 40px;
     padding: 0;
-    font-size: 24px;
+    font-size: var(--text-h2);
 }
 
 .theme-sun {
@@ -481,7 +501,7 @@ header nav a:hover {
     width: 100%;
     padding: 12px 16px 12px 44px;   /* extra left space for the icon */
     font-family: inherit;
-    font-size: 16px;
+    font-size: var(--text-body);
     color: var(--ink);
     background-color: var(--surface-card);
     border: 1px solid var(--border);
@@ -512,7 +532,7 @@ header nav a:hover {
     field-sizing: content;       /* width follows the selected text */
     padding: 8px 36px 8px 16px;  /* extra right space for our arrow */
     font-family: inherit;
-    font-size: 14px;
+    font-size: var(--text-support);
     font-weight: 600;
     color: var(--ink);
     background-color: var(--surface-card);
@@ -611,7 +631,7 @@ header nav a:hover {
     align-items: center;
     justify-content: center;
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--text-support);
 }
 
 /* --- Meta row: level badge left, duration right --- */
@@ -624,7 +644,7 @@ header nav a:hover {
 
 .course-duration {
     margin: 0;
-    font-size: 12px;
+    font-size: var(--text-caption);
     color: var(--muted);
     font-weight: 400;
 }
@@ -634,7 +654,7 @@ header nav a:hover {
     display: inline-block;
     padding: 4px 24px;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: var(--text-caption);
     font-weight: 600;
     background-color: var(--success-bg);
     color: var(--success-ink);
@@ -658,12 +678,12 @@ header nav a:hover {
 /* --- Title + description --- */
 .course-card h3 {
     margin: 0 0 8px;
-    font-size: 18px;
+    font-size: var(--text-lead);
 }
 
 .course-description {
     margin: 0 0 16px;
-    font-size: 14px;
+    font-size: var(--text-support);
 }
 
 
@@ -718,7 +738,7 @@ header nav a:hover {
     margin: 30px auto 0;
     padding-top: 16px;
     border-top: 1px solid color-mix(in srgb, var(--surface-card) 30%, transparent);
-    font-size: 13px;
+    font-size: var(--text-caption);
 }
 
 /* --- Mobile --- */
@@ -789,12 +809,12 @@ header nav a:hover {
 
 .student-help-panel h2 {
     margin: 0 0 12px;
-    font-size: 20px;
+    font-size: var(--text-h3);
 }
 
 .student-help-panel h3 {
     margin: 20px 0 6px;
-    font-size: 15px;
+    font-size: var(--text-support);
 }
 
 .student-help-panel p {
