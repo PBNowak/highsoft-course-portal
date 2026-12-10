@@ -80,7 +80,7 @@
 
 #lesson-navigation a.active {
     font-weight: bold;
-    color: var(--brand-accent);
+    color: var(--brand);
 }
 
 #lesson-navigation a.completed {

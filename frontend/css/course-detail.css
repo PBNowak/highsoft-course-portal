@@ -202,7 +202,7 @@ align-items: center;
 
 /* Link to the profile in the consent message */
 #course-consent-message a {
-    color: var(--brand-accent);
+    color: var(--brand);
     font-weight: 600;
     text-decoration: underline;
 }
