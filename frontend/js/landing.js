@@ -253,3 +253,48 @@ async function loadContinueSection() {
 
 loadLandingPage();
 loadContinueSection();
+
+// --- Hero chart ---
+// A small Highcharts chart that switches between column, line and area every 6 seconds.
+// Colours come from the CSS variables, so the chart matches the rest of the page.
+function createHeroChart() {
+    const container = document.getElementById("hero-chart");
+    if (!container || typeof Highcharts === "undefined") return;   // no hero or Highcharts failed to load
+
+    const css = getComputedStyle(document.documentElement);
+    const brand = css.getPropertyValue("--brand").trim();
+    const muted = css.getPropertyValue("--muted").trim();
+    const border = css.getPropertyValue("--border").trim();
+
+    const chart = Highcharts.chart(container, {
+        chart: { type: "column", backgroundColor: "transparent" },
+        title: { text: null },
+        credits: { enabled: false },
+        legend: { enabled: false },
+        xAxis: {
+            categories: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+            labels: { style: { color: muted } },
+            lineColor: border
+        },
+        yAxis: {
+            title: { text: null },
+            labels: { style: { color: muted } },
+            gridLineColor: border
+        },
+        // Series colours from the Highcharts brand kit (same as "Highcharts Core" in Figma)
+        colors: ["#2B72FB", "#64BDC6", "#EECA34", "#FE6A35", "#FA4B42"],
+        series: [{ name: "Charts built", data: [3, 5, 4, 7, 6], colorByPoint: true }]
+    });
+
+    // Respect users who have turned off animations in their system settings
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const types = ["column", "line", "area"];
+    let i = 0;
+    setInterval(() => {
+        i = (i + 1) % types.length;
+        chart.update({ chart: { type: types[i] } });   // Highcharts animates the change
+    }, 6000);
+}
+
+createHeroChart();
