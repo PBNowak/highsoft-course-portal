@@ -121,6 +121,16 @@ function showSearchResults(courses) {
     const panel = document.getElementById("landing-results");
     const list = document.getElementById("landing-results-list");
 
+    // Nothing typed and no filter chosen: don't show results
+    const searchText = document.getElementById("landing-search").value.trim();
+    const anyFilter = ["landing-level", "landing-chart-type", "landing-duration"]
+        .some(id => document.getElementById(id).value !== "");
+
+    if (searchText === "" && !anyFilter) {
+        panel.hidden = true;
+        return;
+    }
+
     const matches = filterCourses(courses);
 
     if (matches.length === 0) {
