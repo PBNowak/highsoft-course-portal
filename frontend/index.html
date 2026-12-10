@@ -109,7 +109,7 @@
             </div>
 
             <!-- Image placeholder (right side) -->
-            <div class="hero-image" aria-hidden="true"></div>
+            <div id="hero-chart" class="hero-image" role="img" aria-label="Example chart that switches between column, line and area"></div>
         </section>
 
         <!-- Search results: hidden until the user searches or filters -->
@@ -142,14 +142,17 @@
 
             <div class="feature-grid">
                 <div class="feature-card">
+                    <span class="feature-icon icon-learn" aria-hidden="true"></span>
                     <h3>Learn by doing</h3>
                     <p>Practise on real charts with hands-on exercises, not just videos.</p>
                 </div>
                 <div class="feature-card">
+                    <span class="feature-icon icon-jump" aria-hidden="true"></span>
                     <h3>Jump to what you need</h3>
                     <p>Pick up where you left off and track your progress as you go.</p>
                 </div>
                 <div class="feature-card">
+                    <span class="feature-icon icon-path" aria-hidden="true"></span>
                     <h3>Beginner to advanced</h3>
                     <p>A clear path from your first chart to complex visualizations.</p>
                 </div>
@@ -195,13 +198,15 @@
     <footer class="site-footer">
         <div class="footer-content">
             <div class="footer-brand">
-                <h2>Highsoft Course Portal</h2>
+                <img src="logos/highcharts-logo-dark.png" alt="Highcharts" class="footer-logo">
                 <p>Learn, practise and grow your data visualisation skills.</p>
             </div>
 
             <nav class="footer-nav" aria-label="Footer navigation">
                 <a href="index.html">Home</a>
+                <a href="about.html">About</a>
                 <a href="courses.html">Courses</a>
+                <a href="contact.html">Contact</a>
             </nav>
         </div>
 
@@ -211,6 +216,7 @@
     </footer>
 
     <script src="js/student-nav.js" defer></script>
+    <script src="https://code.highcharts.com/highcharts.js" defer></script>
     <script src="js/landing.js" defer></script>
 <script src="js/student-help.js" defer></script>
 
