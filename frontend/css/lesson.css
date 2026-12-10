@@ -590,6 +590,7 @@
    ============================================================ */
 
 /* Lesson page - consistent purple buttons */
+.lesson-page #save-notes,
 .lesson-page #check-practice-answer,
 .lesson-page #complete-lesson,
 .lesson-page #next-lesson,
@@ -601,6 +602,7 @@
 }
 
 /* Hover effect */
+.lesson-page #save-notes:hover:not(:disabled),
 .lesson-page #check-practice-answer:hover:not(:disabled),
 .lesson-page #complete-lesson:hover:not(:disabled),
 .lesson-page #next-lesson:hover:not(:disabled),
@@ -647,4 +649,18 @@
     resize: vertical;
     background-color: var(--surface-card);
 color: var(--ink);
+}
+
+/* Save notes button and message */
+.lesson-page #save-notes {
+    margin-top: 12px;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#notes-message {
+    margin: 12px 0 0;
+    color: var(--muted);
 }

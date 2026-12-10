@@ -116,6 +116,11 @@ def update_student_consent(student_id):
                 (student_id,)
             )
 
+            connection.execute(
+                "DELETE FROM lesson_notes WHERE student_id = ?",
+                (student_id,)
+            )
+
         connection.execute(
             """
             INSERT INTO progress_consents (student_id, consent_given, updated_at)
@@ -296,6 +301,78 @@ def get_student_courses(student_id):
     finally:
         connection.close()
         
+# Get all notes for a student (used on the lesson page and the profile)
+@app.route("/api/students/<int:student_id>/notes")
+def get_student_notes(student_id):
+    connection = get_connection()
+
+    try:
+        notes = connection.execute(
+            """
+            SELECT lesson_notes.lesson_id,
+                   lesson_notes.note,
+                   lessons.title AS lesson_title,
+                   courses.id AS course_id,
+                   courses.title AS course_title
+            FROM lesson_notes
+            JOIN lessons ON lessons.id = lesson_notes.lesson_id
+            JOIN courses ON courses.id = lessons.course_id
+            WHERE lesson_notes.student_id = ?
+            ORDER BY courses.id, lessons.id
+            """,
+            (student_id,)
+        ).fetchall()
+
+        return jsonify([dict(note) for note in notes])
+
+    finally:
+        connection.close()
+
+
+# Save (or update) the note for one lesson
+@app.route("/api/students/<int:student_id>/lessons/<int:lesson_id>/note", methods=["POST"])
+def save_lesson_note(student_id, lesson_id):
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict) or not isinstance(data.get("note"), str):
+        return jsonify({"error": "note must be text"}), 400
+
+    note = data["note"].strip()
+
+    if len(note) > 5000:
+        return jsonify({"error": "Note is too long"}), 400
+
+    connection = get_connection()
+
+    try:
+        # Notes are personal data, so they follow the same consent rule as progress
+        consent = connection.execute(
+            "SELECT consent_given FROM progress_consents WHERE student_id = ?",
+            (student_id,)
+        ).fetchone()
+
+        if consent is None or not consent["consent_given"]:
+            return jsonify({"error": "Saving notes requires consent"}), 403
+
+        # INSERT a new note, or UPDATE it if the student already has one for this lesson
+        connection.execute(
+            """
+            INSERT INTO lesson_notes (student_id, lesson_id, note)
+            VALUES (?, ?, ?)
+            ON CONFLICT(student_id, lesson_id) DO UPDATE SET
+                note = excluded.note,
+                updated_at = CURRENT_TIMESTAMP
+            """,
+            (student_id, lesson_id, note)
+        )
+
+        connection.commit()
+
+        return jsonify({"lesson_id": lesson_id, "note": note})
+
+    finally:
+        connection.close()
+
 
 # ============================================================
 # ADMIN API (read-only)
@@ -433,7 +510,5 @@ def get_admin_students():
     finally:
         connection.close()
 
-if __name__ == "__main__":
-    app.run(debug=True)
 if __name__ == "__main__":
     app.run(debug=True)

@@ -406,3 +406,72 @@ notesTab.addEventListener("click", () => {
     notesTab.classList.add("active");
     practiceTab.classList.remove("active");
 });
+
+// Lesson notes: load and save the student's notes for this lesson
+document.addEventListener("DOMContentLoaded", async () => {
+    const params = new URLSearchParams(window.location.search);
+    const lessonId = Number(params.get("lesson_id"));
+    const studentId = 1; // Kari, our demo student
+
+    const notesInput = document.getElementById("lesson-notes-input");
+    const saveNotesButton = document.getElementById("save-notes");
+    const notesMessage = document.getElementById("notes-message");
+
+    if (!lessonId || !notesInput || !saveNotesButton) {
+        return;
+    }
+
+    // 1. Load the saved note for this lesson (if there is one)
+    try {
+        const response = await fetch(`/api/students/${studentId}/notes`);
+
+        if (!response.ok) {
+            throw new Error("Could not load notes");
+        }
+
+        const notes = await response.json();
+        const savedNote = notes.find(note => note.lesson_id === lessonId);
+
+        if (savedNote) {
+            notesInput.value = savedNote.note;
+        }
+    } catch (error) {
+        console.error("Notes loading error:", error);
+        notesMessage.textContent = "Unable to load your notes.";
+    }
+
+    // 2. Save the note when the button is clicked
+    saveNotesButton.addEventListener("click", async () => {
+        saveNotesButton.disabled = true;
+        notesMessage.textContent = "Saving...";
+
+        try {
+            const response = await fetch(
+                `/api/students/${studentId}/lessons/${lessonId}/note`,
+                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ note: notesInput.value })
+                }
+            );
+
+            // 403 = the student has not given consent
+            if (response.status === 403) {
+                notesMessage.textContent =
+                    "Turn on progress saving on the course page to save your notes.";
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Could not save note");
+            }
+
+            notesMessage.textContent = "Notes saved.";
+        } catch (error) {
+            console.error("Notes saving error:", error);
+            notesMessage.textContent = "Unable to save your notes. Please try again.";
+        } finally {
+            saveNotesButton.disabled = false;
+        }
+    });
+});

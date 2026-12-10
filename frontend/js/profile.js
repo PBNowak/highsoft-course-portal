@@ -58,6 +58,10 @@ if (!coursesResponse.ok) {
 const courseData = await coursesResponse.json();
 const startedCourses = courseData.courses;
 
+// Load the student's notes, so we can show them under each course
+const notesResponse = await fetch(`/api/students/${studentId}/notes`);
+const allNotes = notesResponse.ok ? await notesResponse.json() : [];
+
 const allCoursesResponse = await fetch("/api/courses");
 
 if (!allCoursesResponse.ok) {
@@ -146,7 +150,7 @@ if (completedCourses.length === 0) {
         link.href = `course-detail.html?course_id=${course.course_id}`;
         link.textContent = "View course";
 
-        card.append(title, status, link);
+        card.append(title, status, link, createNotesDropdown(course, allNotes));
         completedCoursesContainer.appendChild(card);
     });
 }
@@ -186,7 +190,7 @@ if (activeCourses.length === 0) {
         link.href = `course-detail.html?course_id=${course.course_id}`;
         link.textContent = "Continue course";
 
-        card.append(title, progress, progressBar, link);
+        card.append(title, progress, progressBar, link, createNotesDropdown(course, allNotes));
         activeCoursesContainer.appendChild(card);
     });
 }
@@ -340,3 +344,46 @@ withdrawConfirm.addEventListener("click", async () => {
         console.error("Error loading student profile:", error);
     }
 });
+
+// Creates a "My notes" dropdown for one course card
+function createNotesDropdown(course, allNotes) {
+    // Only the notes that belong to this course
+    const courseNotes = allNotes.filter(
+        note => note.course_id === course.course_id
+    );
+
+    // <details> is a built-in HTML dropdown: click the summary to open it
+    const dropdown = document.createElement("details");
+    dropdown.className = "profile-notes";
+
+    const summary = document.createElement("summary");
+    summary.textContent = `My notes (${courseNotes.length})`;
+    dropdown.appendChild(summary);
+
+    if (courseNotes.length === 0) {
+        const empty = document.createElement("p");
+        empty.textContent = "No notes for this course yet.";
+        dropdown.appendChild(empty);
+        return dropdown;
+    }
+
+    courseNotes.forEach(note => {
+        const item = document.createElement("div");
+        item.className = "profile-note";
+
+        const lessonTitle = document.createElement("h4");
+        lessonTitle.textContent = note.lesson_title;
+
+        const text = document.createElement("p");
+        text.textContent = note.note;
+
+        const link = document.createElement("a");
+        link.href = `lesson.html?course_id=${note.course_id}&lesson_id=${note.lesson_id}`;
+        link.textContent = "Open lesson";
+
+        item.append(lessonTitle, text, link);
+        dropdown.appendChild(item);
+    });
+
+    return dropdown;
+}

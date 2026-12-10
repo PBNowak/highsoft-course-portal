@@ -11,6 +11,8 @@
      5. COURSES IN PROGRESS AND COMPLETED
      6. RECOMMENDED COURSES
      7. WITHDRAW CONSENT DIALOG
+     8. NOTES DROPDOWN (inside each course card)
+
 
    ============================================================ */
 
@@ -445,4 +447,52 @@
 #withdraw-error {
     margin: 12px 0 0;
     color: var(--danger-ink);
+}
+
+/* ============================================================
+   8. NOTES DROPDOWN (inside each course card)
+   ============================================================ */
+
+.profile-notes {
+    margin-top: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+}
+
+.profile-notes summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--brand-deep);
+}
+
+.profile-note {
+    margin-top: 12px;
+    padding: 12px;
+    background-color: var(--surface-page);
+    border-radius: 8px;
+}
+
+.profile-note h4 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    color: var(--brand-deep);
+}
+
+.profile-note p {
+    margin: 0 0 8px;
+    white-space: pre-line;   /* keeps the line breaks the student wrote */
+}
+
+/* A simple text link here, not the big purple course button */
+.profile-course-card .profile-note a {
+    background: none;
+    padding: 0;
+    color: var(--brand);
+    font-weight: 500;
+    text-decoration: underline;
+}
+
+.profile-course-card .profile-note a:hover {
+    background: none;
+    color: var(--brand-hover);
 }

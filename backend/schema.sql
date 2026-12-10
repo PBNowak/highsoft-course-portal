@@ -34,3 +34,14 @@ CREATE TABLE IF NOT EXISTS lesson_completions (
     FOREIGN KEY (lesson_id) REFERENCES lessons(id),
     UNIQUE (student_id, lesson_id)
 );
+
+CREATE TABLE IF NOT EXISTS lesson_notes (
+    id INTEGER PRIMARY KEY,
+    student_id INTEGER NOT NULL,
+    lesson_id INTEGER NOT NULL,
+    note TEXT NOT NULL,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES students(id),
+    FOREIGN KEY (lesson_id) REFERENCES lessons(id),
+    UNIQUE (student_id, lesson_id)
+);
