@@ -271,7 +271,6 @@
     body:has(.lesson-page) .student-help-button {
         display: none;
     }
-}
 
     /* ----------------------------
              10. Landing page 
@@ -297,3 +296,5 @@
         flex: 0 0 80%;                   /* 80% wide, so the next card peeks in */
         scroll-snap-align: start;
     }
+
+}
