@@ -291,47 +291,53 @@ renderProgressChart();
 
 // Redraw the chart when the theme changes
 document.addEventListener("themeChanged", renderProgressChart);
-withdrawButton.addEventListener("click", async () => {
-    const confirmed = window.confirm(
-        "Are you sure you want to withdraw consent? " +
-        "Your saved lesson progress will be permanently deleted."
-    );
+// Show the withdraw button only when the student has given consent
+withdrawButton.hidden = !consent.consent_given;
+// Withdraw consent: our own dialog instead of the browser's confirm()
+const withdrawDialog = document.getElementById("withdraw-dialog");
+const withdrawCancel = document.getElementById("withdraw-cancel");
+const withdrawConfirm = document.getElementById("withdraw-confirm");
+const withdrawError = document.getElementById("withdraw-error");
 
-    if (!confirmed) {
-        return;
-    }
+// Open the dialog
+withdrawButton.addEventListener("click", () => {
+    withdrawError.textContent = "";
+    withdrawDialog.showModal();
+});
 
-    
-try {
-    const response = await fetch(
-        `/api/students/${studentId}/consent`,
-        {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                consent_given: false
-            })
+// Close it without doing anything
+withdrawCancel.addEventListener("click", () => {
+    withdrawDialog.close();
+});
+
+// Withdraw consent and delete the data
+withdrawConfirm.addEventListener("click", async () => {
+    withdrawConfirm.disabled = true;
+
+    try {
+        const response = await fetch(
+            `/api/students/${studentId}/consent`,
+            {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ consent_given: false })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not withdraw consent");
         }
-    );
 
-    if (!response.ok) {
-        throw new Error("Could not withdraw consent");
+        withdrawDialog.close();
+        withdrawButton.hidden = true;
+        document.getElementById("profile-consent").textContent =
+            "Consent withdrawn. Your saved progress and notes have been deleted.";
+    } catch (error) {
+        console.error("Consent withdrawal failed:", error);
+        withdrawError.textContent = "Something went wrong. Please try again.";
+    } finally {
+        withdrawConfirm.disabled = false;
     }
-
-    document.getElementById("profile-consent").textContent =
-        "Progress saving disabled";
-
-    withdrawButton.hidden = true;
-
-    alert("Consent withdrawn. Saved lesson progress has been deleted.");
-
-} catch (error) {
-    console.error("Consent withdrawal failed:", error);
-    alert("Something went wrong. Please try again.");
-}
-
 });
 
     } catch (error) {

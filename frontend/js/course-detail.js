@@ -53,6 +53,17 @@ if (lessons.length > 0) {
 const startCourseButton = document.getElementById("start-course-btn");
 const consentCheckbox = document.getElementById("course-consent");
 const consentMessage = document.getElementById("course-consent-message");
+
+// Consent is optional: the course can always be started.
+// Ticking the box gives consent. Withdrawing consent and deleting data
+// only happens on the profile page, so nothing is deleted by accident here.
+function showConsentGiven() {
+    consentCheckbox.checked = true;
+    consentCheckbox.disabled = true;
+    consentMessage.innerHTML =
+        'Your progress is being saved. To stop saving or delete your data, go to <a href="profile.html">your profile</a>.';
+}
+
 // Load Kari's saved consent preference
 try {
     const response = await fetch(`/api/students/${studentId}/consent`);
@@ -62,19 +73,21 @@ try {
     }
 
     const data = await response.json();
-    consentCheckbox.checked = data.consent_given;
 
-    startCourseButton.disabled =
-        !data.consent_given || lessons.length === 0;
-
+    if (data.consent_given) {
+        showConsentGiven();
+    }
 } catch (error) {
     console.error("Consent loading error:", error);
-    startCourseButton.disabled = true;
     consentMessage.textContent = "Unable to load your saved preference.";
 }
 
+// Only giving consent happens here, never withdrawing it
 consentCheckbox.addEventListener("change", async () => {
-    startCourseButton.disabled = true;
+    if (!consentCheckbox.checked) {
+        return;
+    }
+
     consentMessage.textContent = "Saving your preference...";
 
     try {
@@ -82,12 +95,8 @@ consentCheckbox.addEventListener("change", async () => {
             `/api/students/${studentId}/consent`,
             {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    consent_given: consentCheckbox.checked
-                })
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ consent_given: true })
             }
         );
 
@@ -95,18 +104,17 @@ consentCheckbox.addEventListener("change", async () => {
             throw new Error("Could not save consent");
         }
 
-        consentMessage.textContent = "Your preference has been saved.";
-        startCourseButton.disabled = !consentCheckbox.checked || lessons.length === 0;
-
+        showConsentGiven();
     } catch (error) {
         console.error("Consent error:", error);
+        consentCheckbox.checked = false;
         consentMessage.textContent = "Unable to save your preference.";
     }
 });
 
+// The course can be started with or without consent
 if (lessons.length > 0) {
-    startCourseButton.disabled =
-    !document.getElementById("course-consent").checked;
+    startCourseButton.disabled = false;
 
     startCourseButton.addEventListener("click", () => {
         const firstLesson = lessons[0];
@@ -115,6 +123,7 @@ if (lessons.length > 0) {
             `lesson.html?course_id=${courseId}&lesson_id=${firstLesson.id}`;
     });
 }
+
         const lessonList = document.getElementById("lesson-list");
 lessonList.innerHTML = "";
 
