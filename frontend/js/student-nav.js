@@ -53,3 +53,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+// Mobile menu: open and close the main navigation
+document.addEventListener("DOMContentLoaded", () => {
+    const navToggle = document.querySelector(".nav-toggle");
+    const mainMenu = document.getElementById("main-menu");
+
+    if (!navToggle || !mainMenu) return;
+
+    navToggle.addEventListener("click", () => {
+        const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+
+        navToggle.setAttribute("aria-expanded", String(!isOpen));
+        navToggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+        mainMenu.classList.toggle("is-open", !isOpen);
+    });
+});

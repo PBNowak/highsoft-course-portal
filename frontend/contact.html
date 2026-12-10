@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/contact.css">
+<link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
     <header>
@@ -19,8 +20,8 @@
         <img src="logos/highcharts-logo-dark.png" alt="Highcharts home">
     </a>
 
-    <ul>
-        <li><a href="index.html">Home</a></li>
+    <ul id="main-menu">
+            <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="courses.html">Courses</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -54,6 +55,7 @@
         <a href="admin.html">Switch to admin view</a>
     </div>
 </div>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-menu" aria-label="Open menu">☰</button>
 </nav>
 
     </header>
