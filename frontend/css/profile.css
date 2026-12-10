@@ -34,7 +34,7 @@
 
 .profile-container > h1 {
     color: var(--brand-deep);
-    font-size: 36px;
+    font-size: var(--text-h1);
     font-weight: 700;
     margin-bottom: 32px;
 }
@@ -66,20 +66,20 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 32px;
+    font-size: var(--text-h1);
     font-weight: 700;
     flex-shrink: 0;
 }
 
 .profile-student-info h2 {
     color: var(--brand-deep);
-    font-size: 22px;
+    font-size: var(--text-h3);
     margin: 0 0 8px;
 }
 
 .profile-student-info p {
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--text-support);
     margin: 4px 0;
 }
 
@@ -92,7 +92,7 @@
     .profile-avatar {
         width: 60px;
         height: 60px;
-        font-size: 26px;
+        font-size: var(--text-h2);
     }
 }
 
@@ -113,7 +113,7 @@
 
 .profile-progress > h2 {
     color: var(--brand-deep);
-    font-size: 24px;
+    font-size: var(--text-h2);
     margin: 0 0 28px;
 }
 
@@ -127,7 +127,7 @@
 .profile-overall h3,
 .profile-course-chart h3 {
     color: var(--brand-deep);
-    font-size: 16px;
+    font-size: var(--text-body);
     font-weight: 600;
     margin-bottom: 20px;
 }
@@ -137,7 +137,7 @@
 }
 
 #profile-overall-progress {
-    font-size: 40px;
+    font-size: var(--text-hero);
     font-weight: 700;
     color: var(--brand-deep);
 }
@@ -188,7 +188,7 @@
 #profile-overall-progress {
     position: relative;
     z-index: 1;
-    font-size: 36px;
+    font-size: var(--text-h1);
     font-weight: 700;
     color: var(--brand-deep);
 }
@@ -206,7 +206,7 @@
 }
 
 .profile-consent-controls p {
-    font-size: 14px;
+    font-size: var(--text-support);
     color: var(--muted);
     margin: 0 0 6px;
 }
@@ -217,7 +217,7 @@
     padding: 0;
     color: var(--danger-ink);
     font-family: inherit;
-    font-size: 13px;
+    font-size: var(--text-caption);
     text-decoration: underline;
     cursor: pointer;
 }
@@ -249,7 +249,7 @@
 
 .profile-overall-caption {
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--text-caption);
 }
 
 
@@ -269,7 +269,7 @@
 .profile-completed > h2,
 .profile-recommended > h2 {
     color: var(--brand-deep);
-    font-size: 24px;
+    font-size: var(--text-h2);
     font-weight: 700;
     margin-bottom: 20px;
 }
@@ -292,7 +292,7 @@
 
 .profile-course-card h3 {
     color: var(--brand-deep);
-    font-size: 18px;
+    font-size: var(--text-lead);
     margin: 0 0 12px;
 }
 
@@ -308,7 +308,7 @@
 
 .profile-course-card p {
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--text-support);
     margin: 0 0 16px;
 }
 
@@ -345,7 +345,7 @@
     color: var(--surface-card);
     padding: 10px 20px;
     border-radius: 8px;
-    font-size: 14px;
+    font-size: var(--text-support);
     font-weight: 600;
     text-decoration: none;
 }
@@ -407,7 +407,7 @@
 
 .confirm-dialog h2 {
     margin: 0 0 12px;
-    font-size: 20px;
+    font-size: var(--text-h3);
     color: var(--brand-deep);
 }
 
@@ -474,7 +474,7 @@
 
 .profile-note h4 {
     margin: 0 0 6px;
-    font-size: 14px;
+    font-size: var(--text-support);
     color: var(--brand-deep);
 }
 

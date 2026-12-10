@@ -76,13 +76,13 @@ a.course-button {
 
 .hero h1 {
     margin-top: 0;        /* style.css adds space above h1; not needed here */
-    font-size: 44px;
+    font-size: var(--text-hero);
     line-height: 1.15;
 }
 
 .hero-text > p {
     color: var(--muted);
-    font-size: 18px;
+    font-size: var(--text-lead);
 }
 
 /* Search field + Search button on one row */
@@ -99,7 +99,7 @@ a.course-button {
 .btn-search {
     padding: 0 24px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: var(--text-support);
     font-weight: 600;
     color: var(--brand);
     background-color: var(--surface-card);
@@ -151,7 +151,7 @@ a.course-button {
     right: 0;
     width: 36px;
     height: 36px;
-    font-size: 18px;
+    font-size: var(--text-lead);
     color: var(--ink);
     background: none;
     border: none;
@@ -254,7 +254,7 @@ a.course-button {
 .continue-status,
 .continue-lessons {
     margin: 0;
-    font-size: 14px;
+    font-size: var(--text-support);
     color: var(--muted);
 }
 
@@ -339,7 +339,7 @@ a.course-button {
 
 .cta h2 {
     margin: 0 4 0;
-    font-size: 20px;
+    font-size: var(--text-h3);
 }
 
 
@@ -355,7 +355,7 @@ a.course-button {
     }
 
     .hero h1 {
-        font-size: 34px;
+        font-size: var(--text-h1);
     }
 
     /* Levels stack, so the arrows would point the wrong way */
