@@ -120,6 +120,7 @@ function filterCourses(courses) {
 function showSearchResults(courses) {
     const panel = document.getElementById("landing-results");
     const list = document.getElementById("landing-results-list");
+    const hint = document.getElementById("landing-search-hint");
 
     // Nothing typed and no filter chosen: don't show results
     const searchText = document.getElementById("landing-search").value.trim();
@@ -128,8 +129,11 @@ function showSearchResults(courses) {
 
     if (searchText === "" && !anyFilter) {
         panel.hidden = true;
+        hint.hidden = false;     // tell the student what to do
         return;
     }
+
+    hint.hidden = true;
 
     const matches = filterCourses(courses);
 
@@ -164,6 +168,12 @@ function setUpSearch(courses) {
             if (event.key === "Enter") {
                 showSearchResults(courses);
             }
+        });
+
+    // Hide the hint as soon as the student starts typing
+    document.getElementById("landing-search")
+        .addEventListener("input", () => {
+            document.getElementById("landing-search-hint").hidden = true;
         });
 
     // Changing a filter searches right away
