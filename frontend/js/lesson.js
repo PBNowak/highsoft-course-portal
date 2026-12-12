@@ -243,6 +243,16 @@ for (const line of lesson.content.split("\n")) {
     }
 }
 
+// The chart and practice for this lesson come from the database (JSON text)
+if (lesson.chart_config) {
+    currentChartConfig = JSON.parse(lesson.chart_config);
+} else {
+    currentChartConfig = null;
+}
+
+renderLessonChart();
+renderPractice(lesson);
+
 const currentLessonIndex = lessons.findIndex(
     item => item.id === Number(lessonId)
 );
@@ -304,10 +314,22 @@ lessons.forEach((item, index) => {
     }
 });
 // Interactive chart example
+let currentChartConfig = null;
+
 function renderLessonChart() {
+    const exampleSection = document.querySelector(".lesson-example");
+
+    // Lessons without their own chart hide the chart section
+    if (!currentChartConfig) {
+        exampleSection.hidden = true;
+        return;
+    }
+
+    exampleSection.hidden = false;
     const themeColors = getComputedStyle(document.documentElement);
 
-    Highcharts.chart("chart-example", {
+    // merge(): our theme colours first, then the lesson's own chart on top
+    Highcharts.chart("chart-example", Highcharts.merge({
         chart: {
             type: "column",
             backgroundColor: "transparent",
@@ -370,17 +392,45 @@ function renderLessonChart() {
             data: [120, 180, 150, 230]
         }],
 
-        credits: {
+                credits: {
             enabled: false
         }
-    });
+    }, currentChartConfig));
 }
-
-// Display the chart when the page loads
-renderLessonChart();
 
 // Redraw the chart when the theme changes
 document.addEventListener("themeChanged", renderLessonChart);
+
+// Build the practice task from the lesson data
+let correctAnswer = null;
+
+function renderPractice(lesson) {
+    const question = document.getElementById("practice-question");
+    const optionsContainer = document.getElementById("practice-options");
+    const checkButton = document.getElementById("check-practice-answer");
+
+    if (!lesson.practice_question) {
+        question.textContent = "There is no practice task for this lesson.";
+        checkButton.hidden = true;
+        return;
+    }
+
+    correctAnswer = lesson.practice_answer;
+    question.textContent = lesson.practice_question;
+    optionsContainer.replaceChildren();
+
+    // One radio button per answer option
+    for (const option of JSON.parse(lesson.practice_options)) {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "practice-answer";
+        input.value = option;
+        label.append(input, " " + option);
+        optionsContainer.append(label);
+    }
+}
+
 // Check the student's practice answer
 const checkPracticeButton = document.getElementById("check-practice-answer");
 
@@ -394,10 +444,10 @@ if (checkPracticeButton) {
 
         if (!selectedAnswer) {
             feedback.textContent = "Please select an answer first.";
-        } else if (selectedAnswer.value === "April") {
-            feedback.textContent = "Correct! April had the most visitors. 🎉";
+        } else if (selectedAnswer.value === correctAnswer) {
+            feedback.textContent = "Correct! 🎉";
         } else {
-            feedback.textContent = "Not quite! Try looking at the tallest bar.";
+            feedback.textContent = "Not quite. Read the lesson again and try once more.";
         }
     });
 }
