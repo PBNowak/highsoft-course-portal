@@ -682,3 +682,21 @@ color: var(--ink);
     margin: 12px 0 0;
     color: var(--muted);
 }
+
+/* Save button and save message on the same line */
+.notes-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.notes-actions p {
+    margin: 0;
+}
+
+/* Short help text in the notes panel */
+.notes-hint {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 12px;
+}

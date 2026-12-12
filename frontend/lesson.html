@@ -141,8 +141,17 @@
         maxlength="5000"
         placeholder="Write your notes..."
     ></textarea>
-    <button type="button" id="save-notes">Save notes</button>
-    <p id="notes-message" aria-live="polite"></p>
+
+    <!-- Button and save message side by side -->
+    <div class="notes-actions">
+        <button type="button" id="save-notes">Save notes</button>
+        <p id="notes-message" aria-live="polite"></p>
+    </div>
+
+    <p class="notes-hint">
+        Your notes are saved to your profile, where you can see all your notes
+        for this course. Go to <a href="profile.html">My profile</a>.
+    </p>
 </section>
 
                 <!-- Help -->
