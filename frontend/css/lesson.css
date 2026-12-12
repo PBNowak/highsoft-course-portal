@@ -335,6 +335,12 @@
     padding: 24px 32px 24px 0;
 }
 
+/* Keep the lesson list visible while scrolling (desktop) */
+.lesson-sidebar-inner {
+    position: sticky;
+    top: 24px;
+}
+
 /* Lesson sidebar - navigation circles */
 #lesson-navigation {
     list-style: none;
@@ -439,6 +445,7 @@
     border-radius: 6px;
     margin: 4px 0;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 /* Lesson page - compact practice section */

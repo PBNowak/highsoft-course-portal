@@ -219,6 +219,11 @@
         padding: 0 0 16px;
     }
 
+    /* On mobile the list sits above the lesson, so it should scroll away */
+    .lesson-sidebar-inner {
+        position: static;
+    }
+
     /* Previous and Next stay at the bottom of the screen */
     .lesson-buttons {
         position: sticky;
