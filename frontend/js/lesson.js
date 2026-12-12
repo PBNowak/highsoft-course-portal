@@ -226,6 +226,23 @@ if (!lesson) {
 
 document.getElementById("lesson-title").textContent = lesson.title;
 document.getElementById("lesson-text").textContent = lesson.content;
+// Build the lesson text line by line. Lines starting with "CODE: " become
+// a code box. append() and textContent insert plain text, never HTML,
+// so lesson content can not run as code (XSS).
+const lessonText = document.getElementById("lesson-text");
+lessonText.replaceChildren();
+
+for (const line of lesson.content.split("\n")) {
+    if (line.startsWith("CODE: ")) {
+        const code = document.createElement("code");
+        code.className = "lesson-code";
+        code.textContent = line.slice(6);
+        lessonText.append(code);
+    } else {
+        lessonText.append(line + "\n");
+    }
+}
+
 const currentLessonIndex = lessons.findIndex(
     item => item.id === Number(lessonId)
 );

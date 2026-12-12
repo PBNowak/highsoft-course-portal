@@ -152,3 +152,102 @@ VALUES
 (3, 18, '2026-10-16 20:00:00'),
 (3, 1,  '2026-10-20 17:30:00'),
 (3, 2,  '2026-10-21 18:00:00');
+
+-- ============================================================
+-- DEMO COURSE CONTENT (Amanda) – Introduction to Highcharts, lessons 1–5
+-- Lesson text, charts and practice questions were written with AI (Claude)
+-- as realistic demo content, and checked against the Highcharts documentation.
+-- Not real Highsoft course material.
+--
+-- UPDATE instead of INSERT: lesson IDs stay the same, so seeded progress
+-- still matches, and running seed again always refreshes the content.
+-- Lines starting with "CODE: " are shown as code boxes by lesson.js.
+-- ============================================================
+
+UPDATE lessons SET
+    content = 'Highcharts is a JavaScript library for making charts on websites. A library is ready-made code that you add to your page, so you do not have to build everything yourself.
+
+You describe the chart you want, such as the chart type, the title and the numbers, and Highcharts draws it in the browser.
+
+The charts are interactive. When you move your mouse over a bar or a point, a small box called a tooltip shows the exact value. You can also click a name in the legend to hide or show that data.
+
+Highcharts is made by Highsoft, a company from Norway, and is used by many websites to show data in a clear way. In this course you will go from an empty page to your own customised chart.',
+    chart_config = '{"chart": {"type": "column"}, "title": {"text": "Visitors to a small website"}, "xAxis": {"categories": ["Mon", "Tue", "Wed", "Thu", "Fri"]}, "yAxis": {"title": {"text": "Visitors"}}, "series": [{"name": "Visitors", "data": [120, 95, 140, 180, 160]}]}',
+    practice_question = 'What is Highcharts?',
+    practice_options = '["A JavaScript library for making interactive charts", "A program for editing photos", "A database for storing numbers", "A tool for writing CSS"]',
+    practice_answer = 'A JavaScript library for making interactive charts'
+WHERE id = 1;
+
+UPDATE lessons SET
+    content = 'Before Highcharts can draw anything, your web page needs two things.
+
+First, the page must load the Highcharts library. You do this with a script tag in your HTML:
+CODE: <script src="https://code.highcharts.com/highcharts.js"></script>
+
+Second, the page needs an empty element where the chart will appear. This is called a container, and it is usually a div with an id:
+CODE: <div id="container"></div>
+
+The id is important. It is the name you will use later to tell Highcharts where to put the chart. Think of the container as an empty picture frame, and Highcharts as the painter.',
+    chart_config = '{"chart": {"type": "column"}, "title": {"text": "This chart lives inside a container"}, "xAxis": {"categories": ["Mon", "Tue", "Wed", "Thu", "Fri"]}, "yAxis": {"title": {"text": "Visitors"}}, "series": [{"name": "Visitors", "data": [120, 95, 140, 180, 160]}]}',
+    practice_question = 'What two things does a page need before Highcharts can draw a chart?',
+    practice_options = '["The Highcharts script and a container element", "A database and a login page", "A CSS file and an image", "A form and a submit button"]',
+    practice_answer = 'The Highcharts script and a container element'
+WHERE id = 2;
+
+UPDATE lessons SET
+    content = 'Now it is time to draw your first chart. You do this with one function in JavaScript:
+CODE: Highcharts.chart("container", { ... });
+
+The first part, "container", is the id of the div from the last lesson. The second part, inside the curly brackets, is an object with options. The options describe what the chart should look like.
+
+A simple column chart needs only a few options. The first chooses the chart type, the second sets the heading, the third names the columns and the last gives the numbers:
+CODE: chart: { type: "column" },
+CODE: title: { text: "Ice creams sold" },
+CODE: xAxis: { categories: ["Mon", "Tue", "Wed"] },
+CODE: series: [{ name: "Ice creams", data: [30, 45, 25] }]
+
+That is all. Change "column" to "line" or "bar" and the same data is shown as a different chart type.',
+    chart_config = '{"chart": {"type": "column"}, "title": {"text": "Ice creams sold"}, "xAxis": {"categories": ["Mon", "Tue", "Wed", "Thu", "Fri"]}, "yAxis": {"title": {"text": "Ice creams"}}, "series": [{"name": "Ice creams", "data": [30, 45, 25, 60, 50]}]}',
+    practice_question = 'Look at the chart above. Which day sold the most ice creams?',
+    practice_options = '["Monday", "Wednesday", "Thursday", "Friday"]',
+    practice_answer = 'Thursday'
+WHERE id = 3;
+
+UPDATE lessons SET
+    content = 'The numbers in a chart live in the series option. A series is one set of data, for example ice creams sold this week.
+
+Each series has a name and a data array. An array is a list of values inside square brackets:
+CODE: series: [{ name: "This week", data: [30, 45, 25, 60, 50] }]
+
+The values are matched to the categories in order. The first number belongs to the first category, the second number to the second category, and so on.
+
+You can add more than one series to compare data. Just add another object to the list:
+CODE: { name: "Last week", data: [20, 35, 30, 40, 45] }
+
+Highcharts gives each series its own colour and adds it to the legend automatically. Try clicking a name in the legend below to hide or show that series.',
+    chart_config = '{"chart": {"type": "column"}, "title": {"text": "Ice creams sold: this week and last week"}, "xAxis": {"categories": ["Mon", "Tue", "Wed", "Thu", "Fri"]}, "yAxis": {"title": {"text": "Ice creams"}}, "series": [{"name": "This week", "data": [30, 45, 25, 60, 50]}, {"name": "Last week", "data": [20, 35, 30, 40, 45]}]}',
+    practice_question = 'Where do the numbers for a chart go in Highcharts?',
+    practice_options = '["In the data array inside series", "In the title option", "In the chart type", "In the CSS file"]',
+    practice_answer = 'In the data array inside series'
+WHERE id = 4;
+
+UPDATE lessons SET
+    content = 'Your chart works, but small changes can make it much easier to read.
+
+title and subtitle: the title says what the chart shows, and the subtitle can add context, such as where the data comes from.
+
+Axis titles tell the reader what the numbers mean:
+CODE: yAxis: { title: { text: "Ice creams" } }
+
+Colours: the colors option takes a list of colours, one for each series:
+CODE: colors: ["#2caffe", "#544fc5"]
+
+Data labels: show the value on top of each column, so the reader does not have to hover:
+CODE: plotOptions: { series: { dataLabels: { enabled: true } } }
+
+A good chart is not the one with the most effects. It is the one where the reader understands the message quickly. Compare this chart with the one from the last lesson.',
+    chart_config = '{"chart": {"type": "column"}, "title": {"text": "Ice creams sold"}, "subtitle": {"text": "Demo data for this course"}, "colors": ["#2caffe", "#544fc5"], "xAxis": {"categories": ["Mon", "Tue", "Wed", "Thu", "Fri"]}, "yAxis": {"title": {"text": "Ice creams"}}, "plotOptions": {"series": {"dataLabels": {"enabled": true}}}, "series": [{"name": "This week", "data": [30, 45, 25, 60, 50]}, {"name": "Last week", "data": [20, 35, 30, 40, 45]}]}',
+    practice_question = 'Which option changes the heading at the top of the chart?',
+    practice_options = '["title", "series", "xAxis", "colors"]',
+    practice_answer = 'title'
+WHERE id = 5;

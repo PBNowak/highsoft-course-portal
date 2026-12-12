@@ -423,6 +423,24 @@
     max-width: 650px;
 }
 
+/* Keep the line breaks from the database, so each paragraph
+   and each code line in the lesson text gets its own line */
+#lesson-text {
+    white-space: pre-line;
+}
+
+/* Code lines in lesson text: monospace font on a soft background */
+.lesson-code {
+    display: block;
+    font-family: Consolas, "Courier New", monospace;
+    background: var(--surface-band);
+    color: var(--ink);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 4px 0;
+    white-space: pre-wrap;
+}
+
 /* Lesson page - compact practice section */
 .lesson-practice {
     padding: 24px;
