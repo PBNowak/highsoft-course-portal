@@ -704,6 +704,14 @@ header nav a:hover {
     margin-top: 60px;
 }
 
+/* White logo (the file named "dark" has white text): the footer is dark in both modes */
+.footer-logo {
+    display: block;
+    height: 48px;
+    width: auto;
+    margin-bottom: 24px;
+}
+
 /* --- Top row: brand + links --- */
 .footer-content {
     max-width: 1032px;   /* same width as the main content (1080 - 2 × 24 padding) */
