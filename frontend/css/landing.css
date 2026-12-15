@@ -92,6 +92,14 @@ a.course-button {
     margin: 24px 0 16px;
 }
 
+/* Shown when Search is clicked with nothing typed and no filter */
+.search-hint {
+    margin: -8px 0 16px;
+    color: var(--attention-ink);
+    font-size: var(--text-support);
+    font-weight: 500;
+}
+
 .hero-search .course-search {
     max-width: none;      /* let the field fill the row here */
 }

@@ -39,10 +39,21 @@ if (!consentResponse.ok) {
 
 const consent = await consentResponse.json();
 
-document.getElementById("profile-consent").textContent =
+// Link shown when saving is off, so the student knows how to turn it on again
+const giveConsentHint =
+    '<br>To turn it on, <a href="courses.html">start a course</a> and tick the consent box.';
+
+document.getElementById("profile-consent").innerHTML =
     consent.consent_given
         ? "✓ Progress saving enabled"
-        : "Progress saving disabled";
+        : "Progress saving disabled." + giveConsentHint;
+
+// Just withdrew consent: show the confirmation once, then forget it
+if (sessionStorage.getItem("consentWithdrawn")) {
+    document.getElementById("profile-consent").innerHTML =
+        "Consent withdrawn. Your saved progress and notes have been deleted." + giveConsentHint;
+    sessionStorage.removeItem("consentWithdrawn");
+}
         const withdrawButton = document.getElementById(
     "profile-withdraw-consent"
 );
@@ -328,10 +339,9 @@ withdrawConfirm.addEventListener("click", async () => {
             throw new Error("Could not withdraw consent");
         }
 
-        withdrawDialog.close();
-        withdrawButton.hidden = true;
-        document.getElementById("profile-consent").textContent =
-            "Consent withdrawn. Your saved progress and notes have been deleted.";
+        // Remember the message, so it can be shown again after the reload
+        sessionStorage.setItem("consentWithdrawn", "true");
+        window.location.reload();
     } catch (error) {
         console.error("Consent withdrawal failed:", error);
         withdrawError.textContent = "Something went wrong. Please try again.";
