@@ -112,6 +112,7 @@ The application must be opened through Flask so that the frontend can communicat
 - **Flask does not start:** Make sure the virtual environment is activated and dependencies are installed.
 - **PowerShell blocks virtual environment activation:** Run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`, then try activating the environment again.
 - **Port 5000 is already in use:** Stop any previously running Flask server before starting another one.
+- **Lessons have no chart, code boxes or practice question:** Your local database was created before these columns were added. Rebuild it as described under *Rebuilding the database after changes to existing tables*.
 
 
 ### API Endpoint
@@ -172,6 +173,34 @@ python -c "from backend.database import seed_db; seed_db()"
 **Note for collaborators:** After pulling updates that change `schema.sql` or `seed.sql`, run both database setup commands again. This creates any new tables and inserts new sample data without duplicating existing records.
 
 The SQLite database file is stored locally and is not shared through GitHub. Each developer must update their own database.
+
+#### Rebuilding the database after changes to existing tables
+
+`init_db` only creates tables that do not exist yet. It does not add new columns to tables you already have. When an update adds columns to an existing table (for example the new `chart_config` and `practice_*` columns in `lessons`), your local database has to be rebuilt.
+
+> ⚠️ **Warning:** Rebuilding deletes everything saved in your local database, including lesson progress, consent choices and notes. Only the sample data from `seed.sql` comes back.
+
+Run these commands from the project root, with the Flask server stopped:
+
+```powershell
+# 1. Make a backup of your current database
+Copy-Item backend/courses.db backend/courses-backup.db
+
+# 2. Delete the old database
+Remove-Item backend/courses.db
+
+# 3. Create it again with the new tables and columns, and add the sample data
+python -c "from backend.database import init_db; init_db()"
+python -c "from backend.database import seed_db; seed_db()"
+```
+
+If something goes wrong, you can restore the backup:
+
+```powershell
+Copy-Item backend/courses-backup.db backend/courses.db -Force
+```
+
+The backup file is not shared through GitHub either, because `.gitignore` excludes all `.db` files.
 
 The database is stored locally in `backend/courses.db` and is excluded from GitHub using `.gitignore`.
 
