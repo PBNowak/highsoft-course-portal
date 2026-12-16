@@ -178,6 +178,11 @@
         gap: 20px;
     }
 
+    /* The image sits above the text on mobile, so it uses the full width */
+    .course-detail-image {
+        width: 100%;
+    }
+
     .course-detail-sections {
         grid-template-columns: 1fr;
         gap: 24px;

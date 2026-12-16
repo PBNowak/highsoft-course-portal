@@ -451,6 +451,15 @@ The project has no real login system. Instead, all student pages show the demo u
 - Continue improving accessibility and responsive design.
 
 
+## Image Credits
+
+The course images are stored in `frontend/images/courses/`. They were created with the [Highcharts](https://www.highcharts.com/) library, with help from AI (Claude), based on the chart types we chose for each course.
+
+- Each course has a light and a dark version, named by course id: `course-<id>-light.png` and `course-<id>-dark.png`.
+- Both versions show the same chart with the same size and framing, so the image follows the user's theme without the layout changing.
+- The colours come from the portal's colour palette, based on the Highcharts brand kit.
+- The images are decorative, since the course title is shown next to them, so they use an empty `alt=""`.
+
 ## AI Usage
 
 We have used AI tools as coding assistants during development. Amanda used Claude (Anthropic) and Paulina used ChatGPT (OpenAI).

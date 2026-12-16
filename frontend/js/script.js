@@ -49,9 +49,7 @@ function sortCourses() {
                 const card = document.createElement("article");
                 card.className = "course-card";
 
-                const image = document.createElement("div");
-                image.className = "course-image";
-                image.textContent = "Course image";
+                const image = createCourseImage(course.id);
 
                 const title = document.createElement("h3");
                 title.textContent = course.title;

@@ -25,6 +25,7 @@ document.getElementById("course-summary").textContent = course.description;
 document.getElementById("course-level").textContent = course.level;
 document.getElementById("course-duration").textContent = `Duration: ${course.duration}`;
 document.getElementById("course-about-text").textContent = course.description;
+document.getElementById("course-detail-image").appendChild(createCourseImage(courseId));
 
     } catch (error) {
         console.error("Could not load course:", error);

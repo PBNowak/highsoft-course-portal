@@ -13,9 +13,7 @@ function createCourseCard(course) {
     const card = document.createElement("article");
     card.className = "course-card";
 
-    const image = document.createElement("div");
-    image.className = "course-image";
-    image.textContent = "Course image";
+    const image = createCourseImage(course.id);
 
     // Level badge + duration on one row
     const level = document.createElement("span");

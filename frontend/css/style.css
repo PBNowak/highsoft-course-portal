@@ -634,6 +634,25 @@ header nav a:hover {
     font-size: var(--text-support);
 }
 
+.course-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* fills the box without stretching the image */
+}
+
+/* Show the image that matches the theme (same trick as the moon and sun icons) */
+.img-dark {
+    display: none;
+}
+
+[data-theme="dark"] .img-light {
+    display: none;
+}
+
+[data-theme="dark"] .img-dark {
+    display: block;
+}
+
 /* --- Meta row: level badge left, duration right --- */
 .course-meta {
     display: flex;
