@@ -84,6 +84,11 @@
         white-space: nowrap;
     }
 
+    /* Only the icon on mobile, so the arrow is hidden too */
+    .nav-arrow {
+        display: none;
+    }
+
     .login-btn {
         padding: 6px;
     }

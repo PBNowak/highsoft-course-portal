@@ -362,6 +362,7 @@ header nav a:hover {
 }
 
 .student-nav-toggle {
+    padding-right: 14px;   /* the arrow already adds space, so less padding on the right */
     cursor: pointer;
     font: inherit;
     appearance: none;
@@ -372,6 +373,19 @@ header nav a:hover {
 .student-nav-toggle:focus-visible {
     outline: 2px solid var(--surface-card);
     outline-offset: 3px;
+}
+
+/* Small arrow that shows the button opens a menu. It flips up when the menu is open */
+.nav-arrow {
+    display: inline-block;
+    margin-left: -6px;  /* the button has a 10px gap, this pulls the arrow closer to the name */
+    font-size: 1.5em;   /* a bit bigger than the name text */
+    line-height: 1;
+    transition: transform 0.2s;
+}
+
+.student-nav-toggle[aria-expanded="true"] .nav-arrow {
+    transform: rotate(180deg);
 }
 
 .student-nav-menu {
@@ -448,10 +462,17 @@ header nav a:hover {
     height: 40px;
     padding: 0;
     font-size: var(--text-h2);
+    line-height: 1;   /* removes the font's extra space, so the icon sits in the middle */
+}
+
+/* The moon glyph sits a little low and to the right in the font, so nudge it */
+.theme-moon {
+    transform: translate(-1px, -1px);
 }
 
 .theme-sun {
     display: none;
+    transform: translateY(-1px);
 }
 
 [data-theme="dark"] .theme-moon {

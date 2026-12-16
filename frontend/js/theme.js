@@ -9,6 +9,9 @@ function updateThemeButton() {
 
     document.querySelectorAll(".theme-toggle").forEach(button => {
         button.setAttribute("aria-pressed", isDark);
+
+        // Hover text: tells the user what clicking the button will do
+        button.title = isDark ? "Switch to light mode" : "Switch to dark mode";
     });
 }
 
