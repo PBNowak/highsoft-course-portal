@@ -77,8 +77,10 @@
 
             <!-- Lesson sidebar -->
             <aside class="lesson-sidebar">
-                <h2>Course lessons</h2>
-                <ol id="lesson-navigation"></ol>
+                <div class="lesson-sidebar-inner">
+                    <h2>Course lessons</h2>
+                    <ol id="lesson-navigation"></ol>
+                </div>
             </aside>
 
             <!-- Main lesson content -->
@@ -129,15 +131,8 @@
                 <section class="lesson-practice">
                     <h2>Practice</h2>
                     <div id="practice-content">
-    <p><strong>Look at the chart above and answer:</strong></p>
-    <p>Which month had the highest number of website visitors?</p>
-
-    <div class="practice-options">
-        <label><input type="radio" name="practice-answer" value="January"> January</label>
-        <label><input type="radio" name="practice-answer" value="February"> February</label>
-        <label><input type="radio" name="practice-answer" value="March"> March</label>
-        <label><input type="radio" name="practice-answer" value="April"> April</label>
-    </div>
+       <p id="practice-question"></p>
+    <div class="practice-options" id="practice-options"></div>
 
     <button type="button" id="check-practice-answer">Check answer</button>
     <p id="practice-feedback" aria-live="polite"></p>
@@ -153,8 +148,17 @@
         maxlength="5000"
         placeholder="Write your notes..."
     ></textarea>
-    <button type="button" id="save-notes">Save notes</button>
-    <p id="notes-message" aria-live="polite"></p>
+
+    <!-- Button and save message side by side -->
+    <div class="notes-actions">
+        <button type="button" id="save-notes">Save notes</button>
+        <p id="notes-message" aria-live="polite"></p>
+    </div>
+
+    <p class="notes-hint">
+        Your notes are saved to your profile, where you can see all your notes
+        for this course. Go to <a href="profile.html">My profile</a>.
+    </p>
 </section>
 
                 <!-- Help -->
@@ -195,6 +199,8 @@
         Next →
     </button>
 </nav>
+<!-- Message from the Finish course button (lessons still missing) -->
+<p id="finish-message" role="status"></p>
 
             </article>
         </div>
@@ -221,6 +227,7 @@
 </footer>
 
 <script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/accessibility.js"></script>
 <script src="js/student-nav.js"></script>
     <script src="js/lesson.js" defer></script>
 <script src="js/student-help.js" defer></script>

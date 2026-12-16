@@ -335,6 +335,12 @@
     padding: 24px 32px 24px 0;
 }
 
+/* Keep the lesson list visible while scrolling (desktop) */
+.lesson-sidebar-inner {
+    position: sticky;
+    top: 24px;
+}
+
 /* Lesson sidebar - navigation circles */
 #lesson-navigation {
     list-style: none;
@@ -421,6 +427,25 @@
 .lesson-content p {
     line-height: 1.6;
     max-width: 650px;
+}
+
+/* Keep the line breaks from the database, so each paragraph
+   and each code line in the lesson text gets its own line */
+#lesson-text {
+    white-space: pre-line;
+}
+
+/* Code lines in lesson text: monospace font on a soft background */
+.lesson-code {
+    display: block;
+    font-family: Consolas, "Courier New", monospace;
+    background: var(--surface-band);
+    color: var(--ink);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 4px 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 /* Lesson page - compact practice section */
@@ -663,4 +688,22 @@ color: var(--ink);
 #notes-message {
     margin: 12px 0 0;
     color: var(--muted);
+}
+
+/* Save button and save message on the same line */
+.notes-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.notes-actions p {
+    margin: 0;
+}
+
+/* Short help text in the notes panel */
+.notes-hint {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 12px;
 }

@@ -1,3 +1,6 @@
+// AI-assisted (Claude): lesson content rendering (code boxes, chart and
+// practice from the database), the Finish course logic and the
+// "already completed" warning, December 2026.
 document.addEventListener("DOMContentLoaded", async () => {
     const params = new URLSearchParams(window.location.search);
 
@@ -19,6 +22,12 @@ const completionMessage = document.getElementById("completion-message");
 
 
 completeLessonButton.addEventListener("click", async () => {
+    // Already completed: show a warning instead of saving it again
+    if (completedLessonIds.includes(Number(lessonId))) {
+        completionMessage.textContent = "⚠️ You have already completed this lesson!";
+        return;
+    }
+
     completeLessonButton.disabled = true;
 
     try {
@@ -41,6 +50,7 @@ completeLessonButton.addEventListener("click", async () => {
 
         completionMessage.textContent =
             "Lesson completed! Your progress has been saved.";
+        completedLessonIds.push(Number(lessonId));
             const progressResponse = await fetch(
     `/api/students/${studentId}/progress`
 );
@@ -81,11 +91,17 @@ document.getElementById("lesson-progress").setAttribute(
 
 document.getElementById("progress-percentage").textContent =
     `${updatedPercent}%`;
-    // Open the completion page when all course lessons are finished
+// All lessons are done: tell the learner how to finish the course
 if (courseLessons.length > 0 && completedCount === courseLessons.length) {
-    window.location.href =
-        `course-completed.html?course_id=${courseId}`;
-    return;
+    const lastLessonId = Number(courseLessons[courseLessons.length - 1].id);
+
+    if (Number(lessonId) === lastLessonId) {
+        completionMessage.textContent =
+            "All lessons completed! Click Finish course to finish.";
+    } else {
+        completionMessage.textContent =
+            "All lessons completed! Go to the last lesson and click Finish course.";
+    }
 }
 
     } catch (error) {
@@ -206,8 +222,6 @@ console.log("Course progress:", progressPercent + "%");
 if (completedLessonIds.includes(Number(lessonId))) {
     completionMessage.textContent =
         "You have already completed this lesson!";
-
-    completeLessonButton.disabled = true;
 }
 
 
@@ -225,7 +239,33 @@ if (!lesson) {
 }
 
 document.getElementById("lesson-title").textContent = lesson.title;
-document.getElementById("lesson-text").textContent = lesson.content;
+// Build the lesson text line by line. Lines starting with "CODE: " become
+// a code box. append() and textContent insert plain text, never HTML,
+// so lesson content can not run as code (XSS).
+const lessonText = document.getElementById("lesson-text");
+lessonText.replaceChildren();
+
+for (const line of lesson.content.split("\n")) {
+    if (line.startsWith("CODE: ")) {
+        const code = document.createElement("code");
+        code.className = "lesson-code";
+        code.textContent = line.slice(6);
+        lessonText.append(code);
+    } else {
+        lessonText.append(line + "\n");
+    }
+}
+
+// The chart and practice for this lesson come from the database (JSON text)
+if (lesson.chart_config) {
+    currentChartConfig = JSON.parse(lesson.chart_config);
+} else {
+    currentChartConfig = null;
+}
+
+renderLessonChart();
+renderPractice(lesson);
+
 const currentLessonIndex = lessons.findIndex(
     item => item.id === Number(lessonId)
 );
@@ -243,7 +283,38 @@ if (currentLessonIndex < lessons.length - 1) {
         window.location.href =
             `lesson.html?course_id=${courseId}&lesson_id=${nextLesson.id}`;
     });
+    
+} else {
+    // Last lesson: "Next" becomes "Finish course"
+    nextButton.textContent = "Finish course";
+    nextButton.disabled = false;
+
+    nextButton.addEventListener("click", async () => {
+        // Fetch fresh progress, in case lessons were completed on this page
+        const response = await fetch(`/api/students/${studentId}/progress`);
+        const progress = await response.json();
+        const doneIds = progress.completed_lessons.map(
+            item => Number(item.lesson_id)
+        );
+
+        // Collect the numbers of the lessons that are not completed yet
+        const missing = [];
+        lessons.forEach((item, index) => {
+            if (!doneIds.includes(Number(item.id))) {
+                missing.push(index + 1);
+            }
+        });
+
+        if (missing.length === 0) {
+            window.location.href = `course-completed.html?course_id=${courseId}`;
+        } else {
+            document.getElementById("finish-message").textContent =
+                `To finish the course, mark all lessons as completed. Still missing: lesson ${missing.join(", ")}.`;
+        }
+    });
+
 }
+
 const previousButton = document.getElementById("previous-lesson");
 
 if (currentLessonIndex > 0) {
@@ -287,10 +358,22 @@ lessons.forEach((item, index) => {
     }
 });
 // Interactive chart example
+let currentChartConfig = null;
+
 function renderLessonChart() {
+    const exampleSection = document.querySelector(".lesson-example");
+
+    // Lessons without their own chart hide the chart section
+    if (!currentChartConfig) {
+        exampleSection.hidden = true;
+        return;
+    }
+
+    exampleSection.hidden = false;
     const themeColors = getComputedStyle(document.documentElement);
 
-    Highcharts.chart("chart-example", {
+    // merge(): our theme colours first, then the lesson's own chart on top
+    Highcharts.chart("chart-example", Highcharts.merge({
         chart: {
             type: "column",
             backgroundColor: "transparent",
@@ -353,17 +436,45 @@ function renderLessonChart() {
             data: [120, 180, 150, 230]
         }],
 
-        credits: {
+                credits: {
             enabled: false
         }
-    });
+    }, currentChartConfig));
 }
-
-// Display the chart when the page loads
-renderLessonChart();
 
 // Redraw the chart when the theme changes
 document.addEventListener("themeChanged", renderLessonChart);
+
+// Build the practice task from the lesson data
+let correctAnswer = null;
+
+function renderPractice(lesson) {
+    const question = document.getElementById("practice-question");
+    const optionsContainer = document.getElementById("practice-options");
+    const checkButton = document.getElementById("check-practice-answer");
+
+    if (!lesson.practice_question) {
+        question.textContent = "There is no practice task for this lesson.";
+        checkButton.hidden = true;
+        return;
+    }
+
+    correctAnswer = lesson.practice_answer;
+    question.textContent = lesson.practice_question;
+    optionsContainer.replaceChildren();
+
+    // One radio button per answer option
+    for (const option of JSON.parse(lesson.practice_options)) {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "practice-answer";
+        input.value = option;
+        label.append(input, " " + option);
+        optionsContainer.append(label);
+    }
+}
+
 // Check the student's practice answer
 const checkPracticeButton = document.getElementById("check-practice-answer");
 
@@ -377,10 +488,10 @@ if (checkPracticeButton) {
 
         if (!selectedAnswer) {
             feedback.textContent = "Please select an answer first.";
-        } else if (selectedAnswer.value === "April") {
-            feedback.textContent = "Correct! April had the most visitors. 🎉";
+        } else if (selectedAnswer.value === correctAnswer) {
+            feedback.textContent = "Correct! 🎉";
         } else {
-            feedback.textContent = "Not quite! Try looking at the tallest bar.";
+            feedback.textContent = "Not quite. Read the lesson again and try once more.";
         }
     });
 }
@@ -466,7 +577,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 throw new Error("Could not save note");
             }
 
-            notesMessage.textContent = "Notes saved.";
+            notesMessage.textContent = "Notes saved. You can find them on your profile.";
         } catch (error) {
             console.error("Notes saving error:", error);
             notesMessage.textContent = "Unable to save your notes. Please try again.";

@@ -43,8 +43,7 @@ def get_course_lessons(course_id):
     connection = get_connection()
 
     rows = connection.execute(
-        "SELECT id, course_id, title, duration, content FROM lessons WHERE course_id = ? ORDER BY id",
-        (course_id,)
+        "SELECT id, course_id, title, duration, content, chart_config, practice_question, practice_options, practice_answer FROM lessons WHERE course_id = ? ORDER BY id",        (course_id,)
     ).fetchall()
 
     connection.close()

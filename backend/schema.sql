@@ -12,6 +12,13 @@ CREATE TABLE IF NOT EXISTS lessons (
     title TEXT NOT NULL,
     duration TEXT NOT NULL,
     content TEXT NOT NULL,
+    -- Optional per-lesson extras. NULL = the lesson has no chart/practice.
+    -- SQLite has no list/object type, so these are stored as JSON text
+    -- and turned back into objects with JSON.parse() in lesson.js.
+    chart_config TEXT,
+    practice_question TEXT,
+    practice_options TEXT,
+    practice_answer TEXT,
     FOREIGN KEY (course_id) REFERENCES courses(id)
 );
 CREATE TABLE IF NOT EXISTS students (
