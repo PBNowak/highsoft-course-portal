@@ -97,9 +97,7 @@ recommendedCourses.forEach(course => {
     const card = document.createElement("article");
     card.className = "course-card";
 
-const imagePlaceholder = document.createElement("div");
-imagePlaceholder.className = "course-image";
-imagePlaceholder.textContent = "Course image";
+const imagePlaceholder = createCourseImage(course.id);
 
     const title = document.createElement("h3");
     title.textContent = course.title;

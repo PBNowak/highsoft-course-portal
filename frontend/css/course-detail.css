@@ -23,10 +23,19 @@
     margin-top: 32px;
 }
 
-.course-detail-image img {
-    width: 350px;
-    max-width: 100%;
+/* Same width as the left column below, so the image ends before the divider line */
+.course-detail-image {
+    width: calc(50% - 40px);
+    flex-shrink: 0;
+}
+
+/* Larger image on the course page: keeps the 2:1 shape instead of a fixed height */
+.course-detail-image .course-image {
     height: auto;
+    aspect-ratio: 2 / 1;
+    margin-bottom: 0;
+    border-radius: 12px;
+    overflow: hidden;
 }
 
 .course-detail-info {
