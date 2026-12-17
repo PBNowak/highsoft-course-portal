@@ -479,6 +479,9 @@ We have used AI tools as coding assistants during development. Amanda used Claud
 **Code that was mostly written with AI help:**
 - `frontend/js/dropdowns.js`: the styled dropdown menus for the filters and the Sort button. A custom dropdown was above our level, so it was written with AI help. We have gone through the code and can explain how it works. The file also has a comment about this at the top.
 
+**Demo data:**
+- The sample data in `backend/seed.sql`, including the lesson content, was written with AI based on what we wanted the portal to show. It is not real Highsoft material or student data.
+
 **What we did ourselves:**
 - Decided the scope, user flows and requirements
 - Made the design decisions in Figma and decided how each page should work

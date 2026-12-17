@@ -1,3 +1,6 @@
+-- Sample data written with AI (Claude) based on what we wanted the portal to show.
+-- Not real Highsoft material or student data.
+
 INSERT OR IGNORE INTO courses
 (id, title, level, duration, chart_type, description)
 VALUES
