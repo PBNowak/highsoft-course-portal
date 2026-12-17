@@ -60,7 +60,7 @@
 
             <div class="stat-card">
                 <p class="stat-number" id="stat-active-courses">–</p>
-                <p class="stat-label">Active courses</p>
+                <p class="stat-label">Courses in use</p>
             </div>
 
             <div class="stat-card">
@@ -82,6 +82,12 @@
                     <button type="button" class="toggle-btn" data-mode="lowest" aria-pressed="false">Lowest completion</button>
                 </div>
             </div>
+
+            <!-- Shown only while the chart shows the lessons in one course -->
+            <button type="button" id="back-to-courses" class="back-btn" hidden>← Back to courses</button>
+
+            <!-- aria-live: screen readers hear the new text when the view changes -->
+            <p id="chart-hint" class="chart-hint" aria-live="polite">Click a course to see what percentage of its students completed each lesson.</p>
 
             <!-- Highcharts draws the chart inside this div -->
             <div id="courses-chart" class="chart"></div>
