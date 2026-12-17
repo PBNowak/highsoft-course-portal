@@ -405,8 +405,10 @@ let currentChartConfig = null;
 function renderLessonChart() {
     const exampleSection = document.querySelector(".lesson-example");
 
-    // Lessons without their own chart hide the chart section
-    if (!currentChartConfig) {
+    // Lessons without their own chart hide the chart section.
+    // Also hide it if Highcharts failed to load (for example blocked by the browser),
+    // so the rest of the lesson still works
+    if (!currentChartConfig || typeof Highcharts === "undefined") {
         exampleSection.hidden = true;
         return;
     }

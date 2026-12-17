@@ -230,6 +230,9 @@ document.getElementById("profile-progress-circle").style.background =
 
 // Draw the progress chart using the current theme colours
 function renderProgressChart() {
+    // Highcharts failed to load (for example blocked by the browser): skip the chart
+    if (typeof Highcharts === "undefined") return;
+
     const themeColors = getComputedStyle(document.documentElement);
 
     Highcharts.chart("profile-progress-chart", {
