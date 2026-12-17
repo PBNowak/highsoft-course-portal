@@ -154,6 +154,77 @@ VALUES
 (3, 2,  '2026-10-21 18:00:00');
 
 -- ============================================================
+-- DEMO DATA – drop-off per lesson (admin view)
+-- More students who stopped at different lessons, so the lesson
+-- chart in the admin view shows where learners stop.
+-- ============================================================
+INSERT OR IGNORE INTO students
+(id, name, is_demo)
+VALUES
+(5, 'Lars', 1),
+(6, 'Mia', 1),
+(7, 'Ole', 1),
+(8, 'Nora', 1),
+(9, 'Henrik', 1),
+(10, 'Ingrid', 1);
+
+INSERT OR IGNORE INTO progress_consents
+(student_id, consent_given, updated_at)
+VALUES
+(5, 1, '2026-10-07 10:00:00'),
+(6, 1, '2026-10-09 19:00:00'),
+(7, 1, '2026-10-12 08:30:00'),
+(8, 1, '2026-10-15 20:00:00'),
+(9, 1, '2026-10-20 17:00:00'),
+(10, 1, '2026-11-02 18:00:00');
+
+-- Introduction to Highcharts: most learners stop at lesson 3,
+-- the first lesson where they write a chart themselves
+INSERT OR IGNORE INTO lesson_completions
+(student_id, lesson_id, completed_at)
+VALUES
+(5, 1,  '2026-10-07 10:20:00'),
+(5, 2,  '2026-10-07 10:45:00'),
+(5, 3,  '2026-10-09 18:00:00'),
+(5, 4,  '2026-10-12 19:30:00'),
+(5, 5,  '2026-10-14 20:00:00'),
+
+(6, 1,  '2026-10-09 19:15:00'),
+(6, 2,  '2026-10-10 18:00:00'),
+(6, 3,  '2026-10-13 20:30:00'),
+(6, 4,  '2026-10-20 21:00:00'),
+
+(7, 1,  '2026-10-12 08:45:00'),
+(7, 2,  '2026-10-12 09:10:00'),
+(7, 3,  '2026-10-19 07:50:00'),
+
+(8, 1,  '2026-10-15 20:15:00'),
+(8, 2,  '2026-10-16 19:40:00'),
+(8, 3,  '2026-10-22 20:10:00'),
+
+(9, 1,  '2026-10-20 17:20:00'),
+(9, 2,  '2026-10-21 18:30:00'),
+
+(10, 1, '2026-11-02 18:20:00'),
+
+-- Your First Bar Chart
+(6, 14, '2026-11-01 19:00:00'),
+(6, 15, '2026-11-01 19:15:00'),
+(8, 14, '2026-11-05 20:00:00'),
+(9, 14, '2026-11-03 17:00:00'),
+(9, 15, '2026-11-03 17:10:00'),
+(9, 16, '2026-11-04 18:00:00'),
+(9, 17, '2026-11-04 18:20:00'),
+(9, 18, '2026-11-05 17:30:00'),
+
+-- Creating Your First Line Chart
+(7, 6,  '2026-11-10 08:30:00'),
+(7, 7,  '2026-11-12 08:40:00'),
+(10, 6, '2026-11-15 18:00:00'),
+(10, 7, '2026-11-16 18:30:00'),
+(10, 8, '2026-11-20 19:00:00');
+
+-- ============================================================
 -- DEMO COURSE CONTENT (Amanda) – Introduction to Highcharts, lessons 1–5
 -- Lesson text, charts and practice questions were written with AI (Claude)
 -- as realistic demo content, and checked against the Highcharts documentation.
