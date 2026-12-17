@@ -69,3 +69,16 @@ document.addEventListener("DOMContentLoaded", () => {
         mainMenu.classList.toggle("is-open", !isOpen);
     });
 });
+
+// Sticky header: measure its height and save it as a CSS variable,
+// so the lesson list and #links stop below the header, not under it.
+// The height changes when the menu wraps, so it is measured again on resize.
+function setHeaderHeight() {
+    const header = document.querySelector("header");
+    if (!header) return;
+
+    document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`);
+}
+
+document.addEventListener("DOMContentLoaded", setHeaderHeight);
+window.addEventListener("resize", setHeaderHeight);

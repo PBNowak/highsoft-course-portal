@@ -96,7 +96,7 @@
         /* The profile menu: full width under the header, so it never goes off screen */
     .student-nav-menu {
         position: fixed;
-        top: 111px;
+        top: calc(var(--header-height, 70px) + 4px);   /* right below the sticky header (height from js/student-nav.js) */
         left: 16px;
         right: 16px;
         min-width: 0;
@@ -223,15 +223,63 @@
         margin-bottom: 24px;
     }
 
+    /* On mobile the lesson list goes below the lesson, so you can start reading right away */
     .lesson-sidebar {
+        order: 2;
         border-right: none;
-        border-bottom: 1px solid var(--border-strong);
-        padding: 0 0 16px;
+        border-top: 1px solid var(--border-strong);
+        padding: 16px 0 0;
     }
 
-    /* On mobile the list sits above the lesson, so it should scroll away */
+    /* Mobile: "Course lessons" looks like a button, so it's clear you can tap it */
+    .lesson-sidebar summary {
+        pointer-events: auto;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 44px;
+        padding: 10px 16px;
+        background-color: var(--surface-card);
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+    }
+
+    .lesson-sidebar summary:hover {
+        border-color: var(--brand);
+    }
+
+    .lesson-sidebar summary h2 {
+        margin: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    /* "Show ▾" when closed, "Hide ▴" when open */
+    .lesson-sidebar summary::after {
+        content: "Show ▾";
+        font-size: var(--text-caption);
+        font-weight: 600;
+        color: var(--brand);
+    }
+
+    .lesson-sidebar details[open] summary::after {
+        content: "Hide ▴";
+    }
+
+    .lesson-sidebar details[open] summary {
+        margin-bottom: 16px;
+    }
+
+    /* The list should scroll with the page on mobile, not stick */
     .lesson-sidebar-inner {
         position: static;
+    }
+
+    /* Keep the arrow on the same line as the text ("← Previous", "Next →") */
+    #previous-lesson,
+    #next-lesson {
+        white-space: nowrap;
     }
 
     /* Previous and Next stay at the bottom of the screen */
@@ -245,8 +293,21 @@
         border-top: 1px solid var(--border);
     }
 
+    /* Two rows: "Mark lesson as completed" on top (full width),
+       Previous and Next side by side below it */
+    .lesson-buttons {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
     .lesson-buttons button {
         flex: 1;
+        padding: 10px 12px;
+    }
+
+    #complete-lesson {
+        order: -1;            /* moves it first */
+        flex-basis: 100%;     /* takes the whole row */
     }
 
     /* -----------------------------------

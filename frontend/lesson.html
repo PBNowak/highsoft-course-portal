@@ -78,10 +78,11 @@
 
             <!-- Lesson sidebar -->
             <aside class="lesson-sidebar">
-                <div class="lesson-sidebar-inner">
-                    <h2>Course lessons</h2>
+                <!-- details/summary: the list can be folded on mobile (always open on desktop) -->
+                <details class="lesson-sidebar-inner" id="lesson-list-toggle" open>
+                    <summary><h2>Course lessons</h2></summary>
                     <ol id="lesson-navigation"></ol>
-                </div>
+                </details>
             </aside>
 
             <!-- Main lesson content -->
@@ -157,8 +158,7 @@
     </div>
 
     <p class="notes-hint">
-        Your notes are saved to your profile, where you can see all your notes
-        for this course. Go to <a href="profile.html">My profile</a>.
+        You can find all your notes on <a href="profile.html">My profile</a>.
     </p>
 </section>
 
