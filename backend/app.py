@@ -509,5 +509,81 @@ def get_admin_students():
     finally:
         connection.close()
 
+
+# --- Admin: completion per lesson in one course (drop-off) ---
+# Rules decided by us (started = at least one completed lesson, consent only,
+# % of students who started the course). SQL suggested by AI (Claude) and tested by Amanda.
+@app.route("/api/admin/courses/<int:course_id>/lessons")
+def get_admin_course_lessons(course_id):
+    connection = get_connection()
+
+    try:
+        course = connection.execute(
+            "SELECT id, title FROM courses WHERE id = ?",
+            (course_id,)
+        ).fetchone()
+
+        if course is None:
+            return jsonify({"error": "Course not found"}), 404
+
+        # Started = consenting students with at least one completed lesson
+        # in this course (same rule as the Top courses chart)
+        started = connection.execute(
+            """
+            SELECT COUNT(DISTINCT lc.student_id) AS started
+            FROM lesson_completions lc
+            JOIN lessons l ON l.id = lc.lesson_id
+            JOIN progress_consents pc
+                ON pc.student_id = lc.student_id
+                AND pc.consent_given = 1
+            WHERE l.course_id = ?
+            """,
+            (course_id,)
+        ).fetchone()["started"]
+
+        rows = connection.execute(
+            """
+            SELECT
+                l.id AS lesson_id,
+                l.title,
+                -- pc.student_id is NULL for students without consent,
+                -- and COUNT skips NULL, so only consenting students count
+                COUNT(pc.student_id) AS completed
+            FROM lessons l
+            -- LEFT JOIN: keep lessons nobody has completed, so they show as 0
+            LEFT JOIN lesson_completions lc ON lc.lesson_id = l.id
+            LEFT JOIN progress_consents pc
+                ON pc.student_id = lc.student_id
+                AND pc.consent_given = 1
+            WHERE l.course_id = ?
+            GROUP BY l.id, l.title
+            ORDER BY l.id
+            """,
+            (course_id,)
+        ).fetchall()
+
+        lessons = []
+
+        for row in rows:
+            # Avoid dividing by zero when nobody has started the course
+            percent = round(row["completed"] / started * 100) if started else 0
+
+            lessons.append({
+                "lesson_id": row["lesson_id"],
+                "title": row["title"],
+                "completed": row["completed"],
+                "completion_percent": percent
+            })
+
+        return jsonify({
+            "course_id": course["id"],
+            "title": course["title"],
+            "students_started": started,
+            "lessons": lessons
+        })
+
+    finally:
+        connection.close()
+
 if __name__ == "__main__":
     app.run(debug=True)
