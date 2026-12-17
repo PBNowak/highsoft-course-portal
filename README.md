@@ -7,13 +7,12 @@ Our project focuses on creating a clear and supportive learning experience, from
 ## Project Structure
 frontend/ – Frontend development
 backend/ – Backend development
-docs/ – Project documentation
 
 ## Tech Stack
 
 - Frontend: HTML, CSS and JavaScript
 - Backend: Python and Flask
-- Database: SQLite (implemented for course storage)
+- Database: SQLite (courses, lessons, demo students, consent, progress and notes)
 - Version Control: Git and GitHub
 
 ## Architecture and Data Flow
@@ -22,7 +21,7 @@ The application uses a frontend and backend architecture.
 
 - **Frontend:** HTML and CSS provide the user interface, while JavaScript handles interactions and requests data from the backend.
 - **Backend:** Python and Flask handle API requests and provide course information in JSON format.
-- **Database:** SQLite stores courses, lessons, fictional demo students, consent preferences, and completed lessons. Each lesson is linked to a course using a course ID. Student progress is saved only when consent has been given. Enrolment functionality is planned for future development.
+- **Database:** SQLite stores courses, lessons, fictional demo students, consent preferences, completed lessons and lesson notes. Each lesson is linked to a course using a course ID. Student progress is saved only when consent has been given. Enrolment functionality is planned for future development.
 
 ### Current Data Flow
 
@@ -32,7 +31,7 @@ The application uses a frontend and backend architecture.
 4. JavaScript receives the data and dynamically creates course cards.
 5. The course cards and total number of available courses are displayed on the page.
 
-Course information is now stored in SQLite rather than directly in the Flask application. The database currently contains nine sample courses, with additional database functionality planned for future development.
+Course information is now stored in SQLite rather than directly in the Flask application. The database currently contains ten sample courses.
 
 This separation allows the frontend to display course information without having to store the course content directly in the HTML.
 
@@ -112,6 +111,7 @@ The application must be opened through Flask so that the frontend can communicat
 - **Flask does not start:** Make sure the virtual environment is activated and dependencies are installed.
 - **PowerShell blocks virtual environment activation:** Run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`, then try activating the environment again.
 - **Port 5000 is already in use:** Stop any previously running Flask server before starting another one.
+- **A new API endpoint returns 404 Not Found:** The server started without auto-reload is still running the old `app.py`. Stop it with Ctrl+C and start it again. Check with `netstat -ano | findstr :5000` that no old server is still listening.
 - **Lessons have no chart, code boxes or practice question:** Your local database was created before these columns were added. Rebuild it as described under *Rebuilding the database after changes to existing tables*.
 
 
@@ -122,6 +122,8 @@ The backend currently provides:
 - `GET /api/courses` — returns example course data in JSON format.
 - `GET /api/courses/<int:course_id>` — returns the details of a specific course from SQLite using its ID.
 - `GET /api/courses/<int:course_id>/lessons` — returns all lessons belonging to a specific course from SQLite in JSON format.
+
+The student and admin endpoints are listed under their own sections below.
 
 The API can be tested at:
 
@@ -161,8 +163,8 @@ The project uses SQLite to store courses, lessons, fictional demo students, prog
 
 Database files:
 - `backend/database.py` — database connection and setup functions.
-- `backend/schema.sql` — defines the courses, lessons, students, progress_consents, and lesson_completions tables.
-- `backend/seed.sql` — contains nine sample courses and five sample lessons for Introduction to Highcharts.
+- `backend/schema.sql` — defines the courses, lessons, students, progress_consents, lesson_completions and lesson_notes tables.
+- `backend/seed.sql` — contains ten sample courses, lessons, demo students, consent and progress.
 
 To set up the database, run these commands from the project root:
 
@@ -237,7 +239,7 @@ The Course Overview page includes functional filters for:
 
 The filters work together with live search, course sorting, and the Load more button. The displayed course count updates automatically based on the selected filters.
 
-The Flask API currently provides nine sample courses. Chart types are stored in the course data, with one Line chart course currently available. Bar and Pie chart courses have not yet been added. Topic filtering currently uses course titles and descriptions.
+The Flask API currently provides ten sample courses. Chart types are stored in the course data, with one Line chart course currently available. Bar and Pie chart courses have not yet been added. Topic filtering currently uses course titles and descriptions.
 
 ### Course Detail Page
 
@@ -272,7 +274,7 @@ The backend now includes a basic student progress tracking system using Flask an
 - `progress_consents` — records whether a student has agreed to progress storage.
 - `lesson_completions` — stores completed lessons and completion timestamps.
 
-Four fictional demo students have been added: Kari, Emma, Jonas, and Sofie. Kari (student ID 1) is used for testing the student experience.
+Four fictional demo students were added first: Kari, Emma, Jonas, and Sofie. Kari (student ID 1) is used for testing the student experience. Six more (Lars, Mia, Ole, Nora, Henrik and Ingrid) were added later, so the admin lesson view shows where learners stop.
 
 **New API endpoints:**
 - `GET /api/students` — returns the demo students.
@@ -375,8 +377,9 @@ The Course Completed page is connected to the Student Profile dashboard. Overall
 The admin dashboard (`admin.html`) gives Highsoft an overview of how the courses are used. It is read-only.
 
 Implemented features:
-- Key numbers: students, courses started out of all courses, and average completion
+- Key numbers: students, courses in use (courses started out of all courses, e.g. "4 of 10"), and average completion
 - Top courses chart made with Highcharts, sortable by most started, highest completion and lowest completion
+- Lesson drop-off: clicking a course in the chart shows, in the same chart, what percentage of the students who started the course completed each lesson. "Back to courses" returns to the course view. Works with keyboard and in both themes
 - Students table with courses started, progress bar and last active date
 - Admin navigation with a switch to the student view
 - Student details: clicking "View" shows the student's courses and progress
@@ -384,14 +387,18 @@ Implemented features:
 **New API endpoints:**
 - `GET /api/admin/courses` — returns how many students have started each course and their average completion.
 - `GET /api/admin/students` — returns courses started, overall progress and last active date for each student.
+- `GET /api/admin/courses/<int:course_id>/lessons` — returns how many students completed each lesson in one course, and the % of the students who started the course. Returns 404 if the course does not exist.
 
 **Calculation rules:**
 - A course counts as started when a student has completed at least one lesson in it.
 - Completion % = completed lessons / total lessons in the course.
+- Lesson completion % = students who completed the lesson / students who started the course.
 - Only students who have given consent are included.
 
 **Demo data:**
-- `seed.sql` includes an extra course (Your First Bar Chart), lessons for more courses, and progress for Emma and Jonas.
+- `seed.sql` includes an extra course (Your First Bar Chart), lessons for more courses, and progress for Emma, Jonas, Lars, Mia, Ole, Nora, Henrik and Ingrid.
+- The demo students stop at different lessons, so the lesson view shows a clear drop-off (most stop at lesson 3 in Introduction to Highcharts).
+- After pulling this update, run the seed command again to add the new demo students.
 - Sofie has not given consent, so she is not shown in the admin dashboard.
 - Kari starts without progress, so the student flow can be demonstrated live.
 
