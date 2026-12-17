@@ -126,10 +126,11 @@
             <p id="course-count">Loading courses...</p>
 
             <label for="course-sort" class="visually-hidden">Sort courses</label>
-            <select id="course-sort" class="course-sort">
-    <option value="default">Sort: recommended</option>
-    <option value="shortest">Sort: shortest first</option>
-</select>
+            <!-- data-label: the button always says "Sort" (js/dropdowns.js) -->
+            <select id="course-sort" data-label="Sort">
+                <option value="default">Recommended</option>
+                <option value="shortest">Shortest first</option>
+            </select>
         </div>
     </div>
 
@@ -169,6 +170,7 @@
 <script src="js/student-nav.js"></script>
     <script src="js/course-images.js"></script>
     <script src="js/script.js" defer></script>
+    <script src="js/dropdowns.js" defer></script>
 <script src="js/student-help.js" defer></script>
 
 </body>

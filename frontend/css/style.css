@@ -106,7 +106,8 @@
 
 /* --- Dark mode dropdown arrows --- */
 [data-theme="dark"] .course-filters select,
-[data-theme="dark"] .course-sort {
+[data-theme="dark"] .course-sort,
+[data-theme="dark"] .dropdown-toggle {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23ACABBA'/%3E%3C/svg%3E");
 }
 
@@ -548,7 +549,8 @@ header nav a:hover {
 }
 
 .course-filters select,
-.course-sort {
+.course-sort,
+.dropdown-toggle {
     appearance: none;            /* removes the browser's own arrow */
     field-sizing: content;       /* width follows the selected text */
     padding: 8px 36px 8px 16px;  /* extra right space for our arrow */
@@ -567,17 +569,86 @@ header nav a:hover {
     transition: border-color 0.15s, background-color 0.15s;
 }
 
+/* The button text sits on the left, like in a select */
+.dropdown-toggle {
+    text-align: left;
+}
+
+/* Open menu: the button keeps its hover look */
+.dropdown-toggle[aria-expanded="true"] {
+    border-color: var(--brand);
+}
+
 .course-filters select:hover,
-.course-sort:hover {
+.course-sort:hover,
+.dropdown-toggle:hover {
     background-color: var(--surface-page);   /* same light purple as the page */
     border-color: var(--brand);
 }
 
 .course-filters select:focus,
-.course-sort:focus {
+.course-sort:focus,
+.dropdown-toggle:focus-visible {
     border-color: var(--brand);
     outline: 2px solid var(--brand-soft);
     outline-offset: 1px;
+}
+
+/* --- Styled dropdowns: filters and Sort (js/dropdowns.js) --- */
+.dropdown {
+    position: relative;
+}
+
+/* The menu opens under the button */
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 20;
+    min-width: max(180px, 100%);   /* at least as wide as the button */
+    padding: 6px;
+    background-color: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-deep) 12%, transparent);
+}
+
+.dropdown-menu button {
+    display: flex;               /* so the check mark can sit on the right */
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-size: var(--text-support);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+}
+
+.dropdown-menu button:hover {
+    background-color: var(--surface-page);
+}
+
+/* The chosen option: bold with a check mark */
+.dropdown-menu button[aria-pressed="true"] {
+    font-weight: 600;
+}
+
+.dropdown-menu button[aria-pressed="true"]::after {
+    content: "✓";
+    margin-left: auto;           /* pushes the check mark to the right */
+    color: var(--brand-accent);
+}
+
+/* The Sort menu sits at the right edge, so it opens to the left */
+.results-bar .dropdown-menu {
+    left: auto;
+    right: 0;
 }
 
 /* Keep the open dropdown list white */
