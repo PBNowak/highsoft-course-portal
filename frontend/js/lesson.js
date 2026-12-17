@@ -608,6 +608,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         saveNotesButton.disabled = true;
+        notesMessage.classList.remove("notes-saved");
         notesMessage.textContent = "Saving...";
 
         try {
@@ -634,12 +635,33 @@ document.addEventListener("DOMContentLoaded", async () => {
                 throw new Error("Could not save note");
             }
 
-            notesMessage.textContent = "Notes saved. You can find them on your profile.";
+            // Green confirmation, so it's easy to see that it worked
+            notesMessage.textContent = "✓ Notes saved";
+            notesMessage.classList.add("notes-saved");
         } catch (error) {
             console.error("Notes saving error:", error);
             notesMessage.textContent = "Unable to save your notes. Please try again.";
         } finally {
             saveNotesButton.disabled = false;
+        }
+    });
+});
+
+// Lesson list: closed from the start on mobile, so the lesson comes first.
+// On desktop it always stays open (also if someone presses Enter on the title).
+document.addEventListener("DOMContentLoaded", () => {
+    const lessonList = document.getElementById("lesson-list-toggle");
+    if (!lessonList) return;
+
+    const isMobile = () => window.matchMedia("(max-width: 768px)").matches;
+
+    if (isMobile()) {
+        lessonList.open = false;
+    }
+
+    lessonList.addEventListener("toggle", () => {
+        if (!isMobile() && !lessonList.open) {
+            lessonList.open = true;
         }
     });
 });

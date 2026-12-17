@@ -222,9 +222,18 @@ main > p {
 
 /* --- Header bar --- */
 header {
+    position: sticky;   /* the header stays at the top while you scroll */
+    top: 0;
+    z-index: 100;       /* above the page content and dropdown menus */
     padding: 20px 40px;
     background-color: var(--muted);
     border-bottom: 1px solid var(--border);
+}
+
+/* Links to a spot on the page (#...) stop below the sticky header, not under it.
+   --header-height is measured in js/student-nav.js */
+html {
+    scroll-padding-top: var(--header-height, 80px);
 }
 
 /* --- Navigation (header only, so the footer nav isn't affected) --- */

@@ -338,7 +338,7 @@
 /* Keep the lesson list visible while scrolling (desktop) */
 .lesson-sidebar-inner {
     position: sticky;
-    top: 24px;
+    top: calc(var(--header-height, 80px) + 24px);   /* stops below the sticky header */
 }
 
 /* Lesson sidebar - navigation circles */
@@ -392,6 +392,17 @@
 }
 
 /* Lesson sidebar - heading divider */
+/* The list title is a <summary> (so it can be folded on mobile).
+   On desktop the list is always open, so the title is not clickable */
+.lesson-sidebar summary {
+    list-style: none;          /* hides the browser's own arrow */
+    pointer-events: none;
+}
+
+.lesson-sidebar summary::-webkit-details-marker {
+    display: none;             /* hides the arrow in Safari */
+}
+
 .lesson-sidebar h2 {
     font-size: var(--text-caption);
     font-weight: 500;
@@ -688,6 +699,17 @@ color: var(--ink);
 #notes-message {
     margin: 12px 0 0;
     color: var(--muted);
+}
+
+/* Green confirmation when the notes are saved (same pill shape as the level badges) */
+#notes-message.notes-saved {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background-color: var(--success-bg);
+    color: var(--success-ink);
+    font-size: var(--text-caption);
+    font-weight: 600;
 }
 
 /* Save button and save message on the same line */
