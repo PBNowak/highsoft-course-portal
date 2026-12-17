@@ -256,6 +256,22 @@
         padding: 24px 16px 48px;
     }
 
+        /* Recommended for you: swipeable carousel, like on the landing page */
+    #profile-recommended-courses {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        margin-left: -16px;
+        margin-right: -16px;
+        padding: 0 16px 12px;
+    }
+
+    #profile-recommended-courses .course-card {
+        flex: 0 0 80%;
+        scroll-snap-align: start;
+    }
+
     /* ----------------------------
              9. Help button 
       ------------------------------- */
