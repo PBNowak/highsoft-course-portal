@@ -171,6 +171,9 @@ function showCoursesChart(mode) {
         isCount ? course.students_started : course.avg_completion
     );
 
+    // Highcharts failed to load (for example blocked by the browser): skip the chart
+    if (typeof Highcharts === "undefined") return;
+
     // Read the current theme colours from style.css
     const themeColors = getComputedStyle(document.documentElement);
 
