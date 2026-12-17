@@ -165,6 +165,15 @@
         flex: 1 1 auto;
     }
 
+    /* The styled dropdowns (js/dropdowns.js) grow the same way */
+    .course-filters .dropdown {
+        flex: 1 1 auto;
+    }
+
+    .course-filters .dropdown-toggle {
+        width: 100%;
+    }
+
     .course-grid {
         grid-template-columns: 1fr;
         gap: 16px;
@@ -172,6 +181,78 @@
 
     .course-image {
         height: 160px;
+    }
+
+    /* --- Compact cards on the Courses page  ---
+       Image on the left, title, level and one line of description on the right.
+       Only #course-list, so the landing page carousel keeps the big cards. */
+    #course-list .course-card {
+        position: relative;              /* the invisible button below is placed inside the card */
+        display: grid;
+        grid-template-columns: 80px minmax(0, 1fr);   /* minmax(0, ...) lets long text shrink so "…" works */
+        grid-template-areas:
+            "image title"
+            "image meta"
+            "image text";
+        column-gap: 12px;
+        row-gap: 4px;
+        align-items: center;
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    #course-list .course-image {
+        grid-area: image;
+        width: 80px;
+        height: 60px;
+        margin: 0;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    #course-list .course-card h3 {
+        grid-area: title;
+        margin: 0;
+        font-size: var(--text-body);
+    }
+
+    #course-list .course-meta {
+        grid-area: meta;
+        justify-content: flex-start;
+        gap: 8px;
+        margin: 0;
+    }
+
+    #course-list .course-level {
+        padding: 2px 10px;
+    }
+
+    /* One line of description, cut off with "…" */
+    #course-list .course-description {
+        grid-area: text;
+        margin: 0;
+        font-size: var(--text-caption);
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* The "View course" button is invisible but covers the whole card,
+       so you can tap anywhere. Screen readers still read "View course". */
+    #course-list .course-button {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+    }
+
+    /* The button is invisible, so show the keyboard focus on the card instead */
+    #course-list .course-card:has(.course-button:focus-visible) {
+        outline: 2px solid var(--brand-accent);
+        outline-offset: 2px;
     }
 
     /* ---------------------------

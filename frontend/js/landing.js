@@ -152,6 +152,9 @@ function closeSearchResults() {
     document.getElementById("landing-level").value = "";
     document.getElementById("landing-chart-type").value = "";
     document.getElementById("landing-duration").value = "";
+
+    // The filter buttons show the chosen value, so update them too (js/dropdowns.js)
+    refreshDropdowns();
 }
 
 

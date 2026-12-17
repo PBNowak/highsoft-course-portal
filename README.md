@@ -469,6 +469,9 @@ We have used AI tools as coding assistants during development. Amanda used Claud
 - To suggest code for features we had already planned, such as parts of the JavaScript, CSS and Flask endpoints
 - To find and explain errors when something did not work
 
+**Code that was mostly written with AI help:**
+- `frontend/js/dropdowns.js`: the styled dropdown menus for the filters and the Sort button. A custom dropdown was above our level, so it was written with AI help. We have gone through the code and can explain how it works. The file also has a comment about this at the top.
+
 **What we did ourselves:**
 - Decided the scope, user flows and requirements
 - Made the design decisions in Figma and decided how each page should work
