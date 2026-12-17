@@ -10,6 +10,11 @@
 // without fetching the data again
 let adminCourses = [];
 
+// The course shown in the lesson view, or null when all courses are shown
+let selectedCourse = null;
+
+const courseHint = "Click a course to see what percentage of its students completed each lesson.";
+
 
 // --- Load data ---
 async function loadAdminData() {
@@ -60,8 +65,8 @@ function showKeyNumbers(courses, students, totalCourses) {    // The API only re
     }
 
     document.getElementById("stat-students").textContent = studentCount;
-    // e.g. "4 / 10": courses started out of all courses on the platform
-    document.getElementById("stat-active-courses").textContent = `${activeCourses} / ${totalCourses}`;
+    // e.g. "4 of 10": courses started out of all courses on the platform
+    document.getElementById("stat-active-courses").textContent = `${activeCourses} of ${totalCourses}`;
     document.getElementById("stat-avg-completion").textContent = `${avgCompletion}%`;
 }
 
@@ -227,13 +232,137 @@ function showCoursesChart(mode) {
             name: isCount ? "Students started" : "Average completion",
             data: values,
             color: themeColors.getPropertyValue("--brand").trim(),
+            borderRadius: 4,
+            cursor: "pointer",
+            point: {
+                events: {
+                    // "this" is the clicked column. sorted has the same order
+                    // as the columns, so this.index finds the right course
+                    click: function () {
+                        showLessonChart(sorted[this.index].course_id);
+                    }
+                }
+            }
+        }]
+    });
+}
+
+
+// --- Lesson chart (drop-off per lesson) ---
+// AI-assisted (Claude): click a course to see completion per lesson,
+// drawn in the same chart. Tested and adjusted by Amanda.
+async function showLessonChart(courseId) {
+    try {
+        const response = await fetch(`/api/admin/courses/${courseId}/lessons`);
+
+        if (!response.ok) {
+            throw new Error("Could not fetch lesson data");
+        }
+
+        selectedCourse = await response.json();
+        drawLessonChart();
+
+        // Keyboard users land on the way back
+        document.getElementById("back-to-courses").focus();
+
+    } catch (error) {
+        console.error("Could not load lesson data:", error);
+    }
+}
+
+// Separate from showLessonChart, so a theme change can redraw
+// the lessons without fetching the data again
+function drawLessonChart() {
+    const course = selectedCourse;
+    const themeColors = getComputedStyle(document.documentElement);
+
+    // The sort buttons only apply to courses, so hide them here
+    document.getElementById("top-courses-heading").textContent = course.title;
+    document.querySelector(".chart-toggle").hidden = true;
+    document.getElementById("back-to-courses").hidden = false;
+    document.getElementById("chart-hint").textContent =
+        `${course.students_started} students started this course. Each bar shows what percentage of them completed that lesson.`;
+
+    Highcharts.chart("courses-chart", {
+        chart: {
+            type: "column",
+            backgroundColor: "transparent",
+            style: { fontFamily: "IBM Plex Sans, sans-serif" }
+        },
+
+        title: { text: null },
+
+        xAxis: {
+            categories: course.lessons.map(lesson => lesson.title),
+            lineColor: themeColors.getPropertyValue("--border-strong").trim(),
+            labels: {
+                style: {
+                    color: themeColors.getPropertyValue("--ink").trim()
+                }
+            }
+        },
+
+        yAxis: {
+            title: {
+                text: "Completed (%)",
+                style: {
+                    color: themeColors.getPropertyValue("--muted").trim()
+                }
+            },
+            labels: {
+                style: {
+                    color: themeColors.getPropertyValue("--muted").trim()
+                }
+            },
+            gridLineColor: themeColors.getPropertyValue("--border").trim(),
+            max: 100
+        },
+
+        legend: { enabled: false },
+
+        tooltip: {
+            // {point.completed} reads the extra value we put on each point below
+            pointFormat: `<b>{point.y}%</b> ({point.completed} of ${course.students_started} students)`,
+            backgroundColor: themeColors.getPropertyValue("--surface-card").trim(),
+            style: {
+                color: themeColors.getPropertyValue("--ink").trim()
+            }
+        },
+
+        series: [{
+            name: "Completed",
+            // Each point is an object, so it can carry the count as well as the %
+            data: course.lessons.map(lesson => ({
+                y: lesson.completion_percent,
+                completed: lesson.completed
+            })),
+            color: themeColors.getPropertyValue("--brand").trim(),
             borderRadius: 4
         }]
     });
 }
 
+// Back to all courses
+document.getElementById("back-to-courses").addEventListener("click", () => {
+    selectedCourse = null;
+
+    document.getElementById("top-courses-heading").textContent = "Top courses";
+    document.querySelector(".chart-toggle").hidden = false;
+    document.getElementById("back-to-courses").hidden = true;
+    document.getElementById("chart-hint").textContent = courseHint;
+
+    const activeButton = document.querySelector('.toggle-btn[aria-pressed="true"]');
+    showCoursesChart(activeButton.dataset.mode);
+});
+
 // Redraw the chart when the theme changes
 document.addEventListener("themeChanged", () => {
+    // In the lesson view, redraw the lessons instead of the courses
+    if (selectedCourse) {
+        drawLessonChart();
+        return;
+    }
+
     const activeButton = document.querySelector(
         '.toggle-btn[aria-pressed="true"]'
     );

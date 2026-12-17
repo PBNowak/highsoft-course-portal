@@ -128,6 +128,40 @@
     margin-top: 24px;
 }
 
+/* .chart-toggle uses display: flex, which would win over the
+   hidden attribute, so hidden has to be set again here */
+.chart-toggle[hidden] {
+    display: none;
+}
+
+/* Back button in the lesson view, same look as the sort buttons */
+.back-btn {
+    margin-top: 16px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: var(--text-support);
+    color: var(--ink);
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    background-color: var(--surface-page);
+}
+
+.back-btn:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+.chart-hint {
+    margin: 16px 0 0;
+    font-size: var(--text-support);
+    color: var(--muted);
+}
+
 
 
 /* ============================================================
@@ -210,6 +244,22 @@
 @media (max-width: 700px) {
     .admin-section {
         overflow-x: auto;
+        /* Keeps the hidden "Actions" label inside the scroll area,
+           so it no longer makes the whole page wider */
+        position: relative;
+    }
+}
+
+/* Very narrow phones: stack the three sort buttons so none is cut off */
+@media (max-width: 340px) {
+    .chart-toggle {
+        flex-direction: column;
+        border-radius: 12px;
+    }
+
+    .toggle-btn + .toggle-btn {
+        border-left: none;
+        border-top: 1px solid var(--border-strong);
     }
 }
 
