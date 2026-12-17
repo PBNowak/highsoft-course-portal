@@ -707,3 +707,11 @@ color: var(--ink);
     color: var(--muted);
     margin-top: 12px;
 }
+/* "course page" link in the consent messages: same as on the course page,
+   so it shows in dark mode too */
+#completion-message a,
+#notes-message a {
+    color: var(--brand);
+    font-weight: 600;
+    text-decoration: underline;
+}

@@ -1,6 +1,28 @@
 // AI-assisted (Claude): lesson content rendering (code boxes, chart and
 // practice from the database), the Finish course logic and the
 // "already completed" warning, December 2026.
+// Demo login: "Log out" in the menu only saves demoLoggedOut in localStorage
+// (js/student-nav.js). The backend always uses Kari, so we check it here
+// and don't save anything when the demo user is logged out.
+function isLoggedOut() {
+    return localStorage.getItem("demoLoggedOut") === "true";
+}
+
+const loggedOutMessage = "⚠️ You are logged out. Log in from the menu at the top to save your progress and notes.";
+
+// Message with a link to the course page, where you can turn on progress saving.
+// Used when the student hasn't given consent (lesson completion and notes).
+function showConsentMessage(element, textBefore, textAfter) {
+    const courseId = new URLSearchParams(window.location.search).get("course_id");
+
+    const link = document.createElement("a");
+    link.href = `course-detail.html?course_id=${courseId}`;
+    link.textContent = "course page";
+
+    element.textContent = textBefore;
+    element.append(link, textAfter);
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
     const params = new URLSearchParams(window.location.search);
 
@@ -22,6 +44,15 @@ const completionMessage = document.getElementById("completion-message");
 
 
 completeLessonButton.addEventListener("click", async () => {
+    completionMessage.classList.remove("message-warning");
+
+    // Logged out: nothing is saved, show a yellow warning
+    if (isLoggedOut()) {
+        completionMessage.textContent = loggedOutMessage;
+        completionMessage.classList.add("message-warning");
+        return;
+    }
+
     // Already completed: show a warning instead of saving it again
     if (completedLessonIds.includes(Number(lessonId))) {
         completionMessage.textContent = "⚠️ You have already completed this lesson!";
@@ -39,8 +70,11 @@ completeLessonButton.addEventListener("click", async () => {
         );
 
         if (response.status === 403) {
-            completionMessage.textContent =
-                "Your progress isn't being saved. Tick \"Save my progress\" on the course page if you want to keep track.";
+            showConsentMessage(
+                completionMessage,
+                "Your progress isn't being saved. Tick \"Save my progress\" on the ",
+                " if you want to keep track."
+            );
             return;
         }
 
@@ -326,6 +360,14 @@ if (currentLessonIndex > 0) {
         window.location.href =
             `lesson.html?course_id=${courseId}&lesson_id=${previousLesson.id}`;
     });
+} else {
+    // First lesson: there is no previous lesson, so go back to the course page instead
+    previousButton.disabled = false;
+    previousButton.textContent = "← Back to course";
+
+    previousButton.addEventListener("click", () => {
+        window.location.href = `course-detail.html?course_id=${courseId}`;
+    });
 }
 const lessonNavigation = document.getElementById("lesson-navigation");
 
@@ -532,27 +574,39 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    // 1. Load the saved note for this lesson (if there is one)
-    try {
-        const response = await fetch(`/api/students/${studentId}/notes`);
+    // 1. Load the saved note for this lesson (if there is one).
+    //    Logged out: don't show Kari's note
+    if (!isLoggedOut()) {
+        try {
+            const response = await fetch(`/api/students/${studentId}/notes`);
 
-        if (!response.ok) {
-            throw new Error("Could not load notes");
+            if (!response.ok) {
+                throw new Error("Could not load notes");
+            }
+
+            const notes = await response.json();
+            const savedNote = notes.find(note => note.lesson_id === lessonId);
+
+            if (savedNote) {
+                notesInput.value = savedNote.note;
+            }
+        } catch (error) {
+            console.error("Notes loading error:", error);
+            notesMessage.textContent = "Unable to load your notes.";
         }
-
-        const notes = await response.json();
-        const savedNote = notes.find(note => note.lesson_id === lessonId);
-
-        if (savedNote) {
-            notesInput.value = savedNote.note;
-        }
-    } catch (error) {
-        console.error("Notes loading error:", error);
-        notesMessage.textContent = "Unable to load your notes.";
     }
 
     // 2. Save the note when the button is clicked
     saveNotesButton.addEventListener("click", async () => {
+        notesMessage.classList.remove("message-warning");
+
+        // Logged out: nothing is saved, show a yellow warning
+        if (isLoggedOut()) {
+            notesMessage.textContent = loggedOutMessage;
+            notesMessage.classList.add("message-warning");
+            return;
+        }
+
         saveNotesButton.disabled = true;
         notesMessage.textContent = "Saving...";
 
@@ -568,8 +622,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             // 403 = the student has not given consent
             if (response.status === 403) {
-                notesMessage.textContent =
-                    "Turn on progress saving on the course page to save your notes.";
+                showConsentMessage(
+                    notesMessage,
+                    "Turn on progress saving on the ",
+                    " to save your notes."
+                );
                 return;
             }
 

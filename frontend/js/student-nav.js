@@ -23,7 +23,11 @@ document.addEventListener("DOMContentLoaded", () => {
             if (profileLink) profileLink.remove();
         }
 
-        // Clicking flips the staste: logged in → out, logged out → in
+        // Stay on the same page when logging in or out
+        // (the profile page sends logged out users to the home page itself)
+        logoutLink.href = window.location.href;
+
+        // Clicking flips the state: logged in → out, logged out → in
         logoutLink.addEventListener("click", () => {
             localStorage.setItem("demoLoggedOut", String(!loggedOut));
         });

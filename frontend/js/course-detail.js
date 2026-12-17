@@ -65,26 +65,42 @@ function showConsentGiven() {
         'Your progress is being saved. To stop saving or delete your data, go to <a href="profile.html">your profile</a>.';
 }
 
-// Load Kari's saved consent preference
-try {
-    const response = await fetch(`/api/students/${studentId}/consent`);
+// Demo login: when logged out (js/student-nav.js) nothing can be saved,
+// so Kari's preference isn't loaded (the click is handled below)
+const loggedOut = localStorage.getItem("demoLoggedOut") === "true";
 
-    if (!response.ok) {
-        throw new Error("Could not load consent");
+if (!loggedOut) {
+    // Load Kari's saved consent preference
+    try {
+        const response = await fetch(`/api/students/${studentId}/consent`);
+
+        if (!response.ok) {
+            throw new Error("Could not load consent");
+        }
+
+        const data = await response.json();
+
+        if (data.consent_given) {
+            showConsentGiven();
+        }
+    } catch (error) {
+        console.error("Consent loading error:", error);
+        consentMessage.textContent = "Unable to load your saved preference.";
     }
-
-    const data = await response.json();
-
-    if (data.consent_given) {
-        showConsentGiven();
-    }
-} catch (error) {
-    console.error("Consent loading error:", error);
-    consentMessage.textContent = "Unable to load your saved preference.";
 }
 
 // Only giving consent happens here, never withdrawing it
 consentCheckbox.addEventListener("change", async () => {
+    consentMessage.classList.remove("message-warning");
+
+    // Logged out: untick the box again and show a yellow warning
+    if (loggedOut) {
+        consentCheckbox.checked = false;
+        consentMessage.textContent = "⚠️ Please log in to save your progress. Use the menu at the top.";
+        consentMessage.classList.add("message-warning");
+        return;
+    }
+
     if (!consentCheckbox.checked) {
         return;
     }

@@ -211,6 +211,13 @@
     margin: 0 0 6px;
 }
 
+/* "start a course" link: same as on the course page, so it shows in dark mode too */
+#profile-consent a {
+    color: var(--brand);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
 #profile-withdraw-consent {
     background: none;
     border: none;
