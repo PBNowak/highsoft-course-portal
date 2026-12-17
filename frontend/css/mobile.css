@@ -15,6 +15,7 @@
      8. PROFILE
      9. HELP BUTTON
      10. Landing page
+     11. Admin page
    ============================================================ */
 
 /* ----------------------------------
@@ -326,6 +327,28 @@
     .week-courses .course-card {
         flex: 0 0 80%;                   /* 80% wide, so the next card peeks in */
         scroll-snap-align: start;
+    }
+
+        /* ----------------------------
+             11. Admin page
+     ----------------------------- */
+
+    /* Admin has no menu button, so the links wrap onto their own row */
+    header nav:not(:has(.nav-toggle)) ul {
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        margin: 0;
+        width: 100%;
+    }
+
+    /* The three chart buttons share the full width */
+    .chart-toggle {
+        width: 100%;
+    }
+
+    .toggle-btn {
+        flex: 1;
+        padding: 8px;
     }
 
 }
