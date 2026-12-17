@@ -541,6 +541,18 @@ header nav a:hover {
     outline-offset: 1px;
 }
 
+/* --- Yellow warning message (e.g. "Please log in") ---
+   Used when a message must stand out, not just change text */
+.message-warning {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;          /* same pill shape as the level badges */
+    background-color: var(--attention-bg);
+    color: var(--attention-ink);
+    font-size: var(--text-caption);
+    font-weight: 600;
+}
+
 /* --- Filter dropdowns (pill shape) --- */
 .course-filters {
     display: flex;

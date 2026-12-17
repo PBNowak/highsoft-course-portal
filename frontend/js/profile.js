@@ -1,3 +1,8 @@
+// Demo login: the profile belongs to Kari, so a logged out user
+// is sent to the home page instead (see js/student-nav.js)
+if (localStorage.getItem("demoLoggedOut") === "true") {
+    window.location.replace("index.html");
+}
 
 document.addEventListener("DOMContentLoaded", async () => {
     const studentId = 1; // Demo student: Kari
