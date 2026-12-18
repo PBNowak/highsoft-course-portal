@@ -22,7 +22,7 @@
     background-color: var(--surface-card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    text-align: center;   /* everything centered, to match the rest of the site */
+    text-align: center; /* everything centered, to match the rest of the site */
 }
 
 .about-container h1 {
@@ -40,7 +40,7 @@
 /* Numbered steps with a little space between them */
 .about-steps {
     padding-left: 0;
-    list-style-position: inside;   /* keeps the numbers next to the centered text */
+    list-style-position: inside; /* keeps the numbers next to the centered text */
 }
 
 .about-steps li {

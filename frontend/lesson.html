@@ -1,237 +1,294 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <script src="js/theme.js"></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lesson | Highsoft Course Portal</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/lesson.css">
-<link rel="stylesheet" href="css/mobile.css">
-</head>
-<body>
-<header>
-    <nav aria-label="Main navigation">
-        <a href="index.html" class="nav-logo">
-            <img src="logos/highcharts-logo-dark.png" alt="Highcharts home">
-        </a>
+    <head>
+        <script src="js/theme.js"></script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Lesson | Highsoft Course Portal</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/style.css" />
+        <link rel="stylesheet" href="css/lesson.css" />
+        <link rel="stylesheet" href="css/mobile.css" />
+    </head>
+    <body>
+        <header>
+            <nav aria-label="Main navigation">
+                <a href="index.html" class="nav-logo">
+                    <img
+                        src="logos/highcharts-logo-dark.png"
+                        alt="Highcharts home"
+                    />
+                </a>
 
-        <ul id="main-menu">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="courses.html">Courses</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
+                <ul id="main-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
 
-        <button type="button"
-        class="theme-toggle"
-        onclick="toggleTheme()"
-        aria-label="Dark mode"
-        aria-pressed="false">
-    <span class="theme-moon" aria-hidden="true">☾</span>
-    <span class="theme-sun" aria-hidden="true">☀</span>
-</button>
-        <div class="student-nav-dropdown">
-    <button type="button"
-            class="login-btn student-nav-toggle"
-            aria-expanded="false"
-            aria-controls="student-nav-menu">
-        <span class="login-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                <circle cx="12" cy="8" r="4"/>
-                <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/>
-            </svg>
-        </span>
-        <span class="demo-user-name">Kari (demo user)</span>
-        <span class="nav-arrow" aria-hidden="true">▾</span>
-    </button>
+                <button
+                    type="button"
+                    class="theme-toggle"
+                    onclick="toggleTheme()"
+                    aria-label="Dark mode"
+                    aria-pressed="false"
+                >
+                    <span class="theme-moon" aria-hidden="true">☾</span>
+                    <span class="theme-sun" aria-hidden="true">☀</span>
+                </button>
+                <div class="student-nav-dropdown">
+                    <button
+                        type="button"
+                        class="login-btn student-nav-toggle"
+                        aria-expanded="false"
+                        aria-controls="student-nav-menu"
+                    >
+                        <span class="login-icon" aria-hidden="true">
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="16"
+                                height="16"
+                                fill="currentColor"
+                            >
+                                <circle cx="12" cy="8" r="4" />
+                                <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z" />
+                            </svg>
+                        </span>
+                        <span class="demo-user-name">Kari (demo user)</span>
+                        <span class="nav-arrow" aria-hidden="true">▾</span>
+                    </button>
 
-    <div id="student-nav-menu" class="student-nav-menu" hidden>
-        <a href="profile.html">My profile</a>
-        <a href="index.html" class="demo-logout">Log out</a>
-        <a href="admin.html">Switch to admin view</a>
-    </div>
-</div>
-<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-menu" aria-label="Open menu">☰</button>
-</nav>
+                    <div id="student-nav-menu" class="student-nav-menu" hidden>
+                        <a href="profile.html">My profile</a>
+                        <a href="index.html" class="demo-logout">Log out</a>
+                        <a href="admin.html">Switch to admin view</a>
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    class="nav-toggle"
+                    aria-expanded="false"
+                    aria-controls="main-menu"
+                    aria-label="Open menu"
+                >
+                    ☰
+                </button>
+            </nav>
+        </header>
+        <main class="lesson-page">
+            <!-- Back navigation and progress -->
+            <section class="lesson-header">
+                <a href="courses.html" class="back-link">
+                    <svg viewBox="0 0 55 19" fill="none" aria-hidden="true">
+                        <path
+                            d="M54.9434 9.40234H0.94336M0.94336 9.40234L14.5305 0.902344V17.9023L0.94336 9.40234Z"
+                            stroke="currentColor"
+                        />
+                    </svg>
+                    Back to course
+                </a>
+                <p id="lesson-number">Lesson 1 of 5</p>
+                <progress id="lesson-progress" value="0" max="100"></progress>
+                <span id="progress-percentage">0%</span>
+            </section>
 
-</header>
-    <main class="lesson-page">
+            <div class="lesson-layout">
+                <!-- Lesson sidebar -->
+                <aside class="lesson-sidebar">
+                    <!-- details/summary: the list can be folded on mobile (always open on desktop) -->
+                    <details
+                        class="lesson-sidebar-inner"
+                        id="lesson-list-toggle"
+                        open
+                    >
+                        <summary><h2>Course lessons</h2></summary>
+                        <ol id="lesson-navigation"></ol>
+                    </details>
+                </aside>
 
-        <!-- Back navigation and progress -->
-        <section class="lesson-header">
-            <a href="courses.html" class="back-link">
-                <svg viewBox="0 0 55 19" fill="none" aria-hidden="true">
-                    <path d="M54.9434 9.40234H0.94336M0.94336 9.40234L14.5305 0.902344V17.9023L0.94336 9.40234Z" stroke="currentColor"/>
-                </svg>
-                Back to course
-            </a>
-            <p id="lesson-number">Lesson 1 of 5</p>
-            <progress id="lesson-progress" value="0" max="100"></progress>
-            <span id="progress-percentage">0%</span>
-        </section>
+                <!-- Main lesson content -->
+                <article class="lesson-main">
+                    <h1 id="lesson-title">Lesson title</h1>
 
-        <div class="lesson-layout">
+                    <section class="lesson-content">
+                        <h2>Lesson content</h2>
+                        <p id="lesson-text"></p>
+                    </section>
 
-            <!-- Lesson sidebar -->
-            <aside class="lesson-sidebar">
-                <!-- details/summary: the list can be folded on mobile (always open on desktop) -->
-                <details class="lesson-sidebar-inner" id="lesson-list-toggle" open>
-                    <summary><h2>Course lessons</h2></summary>
-                    <ol id="lesson-navigation"></ol>
-                </details>
-            </aside>
+                    <!-- Chart example -->
+                    <section class="lesson-example">
+                        <h2>Chart example</h2>
+                        <div id="chart-example"></div>
+                    </section>
 
-            <!-- Main lesson content -->
-            <article class="lesson-main">
+                    <!-- Practice area -->
+                    <!-- Practice and Notes tabs -->
+                    <div class="lesson-tabs">
+                        <button
+                            type="button"
+                            class="lesson-tab active"
+                            id="practice-tab"
+                        >
+                            Practice
+                        </button>
 
-                <h1 id="lesson-title">Lesson title</h1>
+                        <button type="button" class="lesson-tab" id="notes-tab">
+                            Notes
+                        </button>
+                        <details class="lesson-help">
+                            <summary>Need help?</summary>
+                            <div id="lesson-help-content">
+                                <p>
+                                    Stuck on something? Here are a few things
+                                    you can try:
+                                </p>
 
-                <section class="lesson-content">
-                    <h2>Lesson content</h2>
-                    <p id="lesson-text"></p>
-                </section>
+                                <ul>
+                                    <li>Read the lesson instructions again.</li>
+                                    <li>
+                                        Go back to the previous lesson if you
+                                        need a reminder.
+                                    </li>
+                                    <li>
+                                        Try the practice activity one more time.
+                                    </li>
+                                </ul>
 
-                <!-- Chart example -->
-                <section class="lesson-example">
-                    <h2>Chart example</h2>
-                    <div id="chart-example"></div>
-                </section>
+                                <p>
+                                    Still need help? You can contact your course
+                                    instructor for further guidance.
+                                </p>
+                            </div>
+                        </details>
+                    </div>
+                    <section class="lesson-practice">
+                        <h2>Practice</h2>
+                        <div id="practice-content">
+                            <p id="practice-question"></p>
+                            <div
+                                class="practice-options"
+                                id="practice-options"
+                            ></div>
 
-                <!-- Practice area -->
-                 <!-- Practice and Notes tabs -->
-<div class="lesson-tabs">
-    <button type="button" class="lesson-tab active" id="practice-tab">
-        Practice
-    </button>
+                            <button type="button" id="check-practice-answer">
+                                Check answer
+                            </button>
+                            <p id="practice-feedback" aria-live="polite"></p>
+                        </div>
+                    </section>
+                    <!-- Notes panel -->
+                    <section class="lesson-notes" id="notes-panel" hidden>
+                        <h2>My notes</h2>
+                        <label for="lesson-notes-input"
+                            >Write your lesson notes here:</label
+                        >
+                        <textarea
+                            id="lesson-notes-input"
+                            rows="5"
+                            maxlength="5000"
+                            placeholder="Write your notes..."
+                        ></textarea>
 
-    <button type="button" class="lesson-tab" id="notes-tab">
-        Notes
-    </button>
-    <details class="lesson-help">
-    <summary>Need help?</summary>
-                    <div id="lesson-help-content">
-    <p>Stuck on something? Here are a few things you can try:</p>
+                        <!-- Button and save message side by side -->
+                        <div class="notes-actions">
+                            <button type="button" id="save-notes">
+                                Save notes
+                            </button>
+                            <p id="notes-message" aria-live="polite"></p>
+                        </div>
 
-    <ul>
-        <li>Read the lesson instructions again.</li>
-        <li>Go back to the previous lesson if you need a reminder.</li>
-        <li>Try the practice activity one more time.</li>
-    </ul>
+                        <p class="notes-hint">
+                            You can find all your notes on
+                            <a href="profile.html">My profile</a>.
+                        </p>
+                    </section>
 
-    <p>
-        Still need help? You can contact your course instructor
-        for further guidance.
-    </p>
-</div>
-                
-                </details>
-</div>
-                <section class="lesson-practice">
-                    <h2>Practice</h2>
-                    <div id="practice-content">
-       <p id="practice-question"></p>
-    <div class="practice-options" id="practice-options"></div>
+                    <!-- Help -->
 
-    <button type="button" id="check-practice-answer">Check answer</button>
-    <p id="practice-feedback" aria-live="polite"></p>
-</div>
-                </section>
-                <!-- Notes panel -->
-<section class="lesson-notes" id="notes-panel" hidden>
-    <h2>My notes</h2>
-    <label for="lesson-notes-input">Write your lesson notes here:</label>
-    <textarea
-        id="lesson-notes-input"
-        rows="5"
-        maxlength="5000"
-        placeholder="Write your notes..."
-    ></textarea>
+                    <!-- Progress tracking consent -->
+                    <section class="progress-consent">
+                        <h2>Save your learning progress</h2>
 
-    <!-- Button and save message side by side -->
-    <div class="notes-actions">
-        <button type="button" id="save-notes">Save notes</button>
-        <p id="notes-message" aria-live="polite"></p>
-    </div>
+                        <p>
+                            You can choose whether to save your lesson progress.
+                            Your progress will only be stored if you give
+                            consent.
+                        </p>
 
-    <p class="notes-hint">
-        You can find all your notes on <a href="profile.html">My profile</a>.
-    </p>
-</section>
+                        <label for="progress-consent-checkbox">
+                            <input
+                                type="checkbox"
+                                id="progress-consent-checkbox"
+                            />
+                            I agree to save my learning progress.
+                        </label>
 
-                <!-- Help -->
-                
-                <!-- Progress tracking consent -->
-<section class="progress-consent">
-    <h2>Save your learning progress</h2>
+                        <button type="button" id="save-consent">
+                            Save preference
+                        </button>
 
-    <p>
-        You can choose whether to save your lesson progress.
-        Your progress will only be stored if you give consent.
-    </p>
+                        <p id="consent-message" role="status"></p>
+                    </section>
+                    <!-- Lesson completion feedback -->
+                    <p id="completion-message" role="status"></p>
+                    <!-- Lesson navigation -->
+                    <nav class="lesson-buttons" aria-label="Lesson navigation">
+                        <button type="button" id="previous-lesson" disabled>
+                            ← Previous
+                        </button>
 
-    <label for="progress-consent-checkbox">
-        <input type="checkbox" id="progress-consent-checkbox">
-        I agree to save my learning progress.
-    </label>
+                        <button type="button" id="complete-lesson">
+                            Mark lesson as completed
+                        </button>
 
-    <button type="button" id="save-consent">
-        Save preference
-    </button>
-
-    <p id="consent-message" role="status"></p>
-</section>
-                <!-- Lesson completion feedback -->
-<p id="completion-message" role="status"></p>
-                <!-- Lesson navigation -->
-                <nav class="lesson-buttons" aria-label="Lesson navigation">
-    <button type="button" id="previous-lesson" disabled>
-        ← Previous
-    </button>
-
-    <button type="button" id="complete-lesson">
-        Mark lesson as completed
-    </button>
-
-    <button type="button" id="next-lesson" disabled>
-        Next →
-    </button>
-</nav>
-<!-- Message from the Finish course button (lessons still missing) -->
-<p id="finish-message" role="status"></p>
-
-            </article>
-        </div>
-
+                        <button type="button" id="next-lesson" disabled>
+                            Next →
+                        </button>
+                    </nav>
+                    <!-- Message from the Finish course button (lessons still missing) -->
+                    <p id="finish-message" role="status"></p>
+                </article>
+            </div>
         </main>
         <footer class="site-footer">
-    <div class="footer-content">
-        <div class="footer-brand">
-            <img src="logos/highcharts-logo-dark.png" alt="Highcharts" class="footer-logo">
-            <p>Learn, practise and grow your data visualisation skills.</p>
-        </div>
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img
+                        src="logos/highcharts-logo-dark.png"
+                        alt="Highcharts"
+                        class="footer-logo"
+                    />
+                    <p>
+                        Learn, practise and grow your data visualisation skills.
+                    </p>
+                </div>
 
-        <nav class="footer-nav" aria-label="Footer navigation">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="courses.html">Courses</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </div>
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="courses.html">Courses</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </div>
 
-    <div class="footer-bottom">
-        <p>&copy; 2026 Highsoft Course Portal. Student project prototype.</p>
-    </div>
-</footer>
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2026 Highsoft Course Portal. Student project
+                    prototype.
+                </p>
+            </div>
+        </footer>
 
-<script src="https://code.highcharts.com/highcharts.js"></script>
-<script src="https://code.highcharts.com/modules/accessibility.js"></script>
-<script src="js/student-nav.js"></script>
-    <script src="js/lesson.js" defer></script>
-<script src="js/student-help.js" defer></script>
-
-</body>
+        <script src="https://code.highcharts.com/highcharts.js"></script>
+        <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+        <script src="js/student-nav.js"></script>
+        <script src="js/lesson.js" defer></script>
+        <script src="js/student-help.js" defer></script>
+    </body>
 </html>

@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!dropdown || !toggle || !menu) return;
 
-        // --- Demo login ---
+    // --- Demo login ---
     // There is no real login system. localStorage remembers if the demo
     // user has logged out, so it stays that way when you change page.
     const userName = document.querySelector(".demo-user-name");
@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (loggedOut) {
             userName.textContent = "Log in";
             logoutLink.textContent = "Log in as Kari (demo)";
-            
+
             // Logged out: no profile to show, so remove the link from the menu
             const profileLink = menu.querySelector('a[href="profile.html"]');
             if (profileLink) profileLink.remove();
@@ -69,7 +69,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const isOpen = navToggle.getAttribute("aria-expanded") === "true";
 
         navToggle.setAttribute("aria-expanded", String(!isOpen));
-        navToggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+        navToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Open menu" : "Close menu",
+        );
         mainMenu.classList.toggle("is-open", !isOpen);
     });
 });
@@ -81,7 +84,10 @@ function setHeaderHeight() {
     const header = document.querySelector("header");
     if (!header) return;
 
-    document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`);
+    document.documentElement.style.setProperty(
+        "--header-height",
+        `${header.offsetHeight}px`,
+    );
 }
 
 document.addEventListener("DOMContentLoaded", setHeaderHeight);

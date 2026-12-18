@@ -1,149 +1,179 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <script src="js/theme.js"></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Course Details | Highsoft Course Portal</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/course-detail.css">
-<link rel="stylesheet" href="css/mobile.css">
-</head>
-<body>
-<header>
-    <nav aria-label="Main navigation">
-        <a href="index.html" class="nav-logo">
-            <img src="logos/highcharts-logo-dark.png" alt="Highcharts home">
-        </a>
+    <head>
+        <script src="js/theme.js"></script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Course Details | Highsoft Course Portal</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/style.css" />
+        <link rel="stylesheet" href="css/course-detail.css" />
+        <link rel="stylesheet" href="css/mobile.css" />
+    </head>
+    <body>
+        <header>
+            <nav aria-label="Main navigation">
+                <a href="index.html" class="nav-logo">
+                    <img
+                        src="logos/highcharts-logo-dark.png"
+                        alt="Highcharts home"
+                    />
+                </a>
 
-        <ul id="main-menu">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="courses.html">Courses</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
+                <ul id="main-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
 
-        <button type="button"
-        class="theme-toggle"
-        onclick="toggleTheme()"
-        aria-label="Dark mode"
-        aria-pressed="false">
-    <span class="theme-moon" aria-hidden="true">☾</span>
-    <span class="theme-sun" aria-hidden="true">☀</span>
-</button>
-        <div class="student-nav-dropdown">
-    <button type="button"
-            class="login-btn student-nav-toggle"
-            aria-expanded="false"
-            aria-controls="student-nav-menu">
-        <span class="login-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                <circle cx="12" cy="8" r="4"/>
-                <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/>
-            </svg>
-        </span>
-        <span class="demo-user-name">Kari (demo user)</span>
-        <span class="nav-arrow" aria-hidden="true">▾</span>
-    </button>
+                <button
+                    type="button"
+                    class="theme-toggle"
+                    onclick="toggleTheme()"
+                    aria-label="Dark mode"
+                    aria-pressed="false"
+                >
+                    <span class="theme-moon" aria-hidden="true">☾</span>
+                    <span class="theme-sun" aria-hidden="true">☀</span>
+                </button>
+                <div class="student-nav-dropdown">
+                    <button
+                        type="button"
+                        class="login-btn student-nav-toggle"
+                        aria-expanded="false"
+                        aria-controls="student-nav-menu"
+                    >
+                        <span class="login-icon" aria-hidden="true">
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="16"
+                                height="16"
+                                fill="currentColor"
+                            >
+                                <circle cx="12" cy="8" r="4" />
+                                <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z" />
+                            </svg>
+                        </span>
+                        <span class="demo-user-name">Kari (demo user)</span>
+                        <span class="nav-arrow" aria-hidden="true">▾</span>
+                    </button>
 
-    <div id="student-nav-menu" class="student-nav-menu" hidden>
-        <a href="profile.html">My profile</a>
-        <a href="index.html" class="demo-logout">Log out</a>
-        <a href="admin.html">Switch to admin view</a>
-    </div>
-</div>
-<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-menu" aria-label="Open menu">☰</button>
-</nav>
+                    <div id="student-nav-menu" class="student-nav-menu" hidden>
+                        <a href="profile.html">My profile</a>
+                        <a href="index.html" class="demo-logout">Log out</a>
+                        <a href="admin.html">Switch to admin view</a>
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    class="nav-toggle"
+                    aria-expanded="false"
+                    aria-controls="main-menu"
+                    aria-label="Open menu"
+                >
+                    ☰
+                </button>
+            </nav>
+        </header>
+        <main>
+            <a href="courses.html" class="back-link">
+                <svg viewBox="0 0 55 19" fill="none" aria-hidden="true">
+                    <path
+                        d="M54.9434 9.40234H0.94336M0.94336 9.40234L14.5305 0.902344V17.9023L0.94336 9.40234Z"
+                        stroke="currentColor"
+                    />
+                </svg>
+                Back to courses
+            </a>
+            <div class="course-detail-top">
+                <div class="course-detail-image" id="course-detail-image"></div>
 
-</header>
-    <main>
-        <a href="courses.html" class="back-link">
-            <svg viewBox="0 0 55 19" fill="none" aria-hidden="true">
-                <path d="M54.9434 9.40234H0.94336M0.94336 9.40234L14.5305 0.902344V17.9023L0.94336 9.40234Z" stroke="currentColor"/>
-            </svg>
-            Back to courses
-        </a>
-    <div class="course-detail-top">
-    <div class="course-detail-image" id="course-detail-image"></div>
+                <div class="course-detail-info">
+                    <p id="course-level"></p>
+                    <h1 id="course-title">Loading course...</h1>
+                    <p id="course-summary"></p>
+                    <div class="course-detail-meta">
+                        <p id="course-duration"></p>
+                        <p id="course-lesson-count"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="course-detail-sections">
+                <section class="course-learning">
+                    <h2>What you'll learn</h2>
+                    <ul id="learning-outcomes">
+                        <li>Understand the basics of Highcharts</li>
+                        <li>Set up your first chart</li>
+                        <li>Add and customise chart data</li>
+                        <li>Create a simple interactive chart</li>
+                    </ul>
+                </section>
 
-    <div class="course-detail-info">
-        <p id="course-level"></p>
-<h1 id="course-title">Loading course...</h1>
-<p id="course-summary"></p>
-        <div class="course-detail-meta">
-    <p id="course-duration"></p>
-    <p id="course-lesson-count"></p>
-</div>
-    </div>
-</div>
-    <div class="course-detail-sections">
-    <section class="course-learning">
-        <h2>What you'll learn</h2>
-        <ul id="learning-outcomes">
-    <li>Understand the basics of Highcharts</li>
-    <li>Set up your first chart</li>
-    <li>Add and customise chart data</li>
-    <li>Create a simple interactive chart</li>
-</ul>
-    </section>
+                <section class="course-about">
+                    <h2>About this course</h2>
+                    <p id="course-about-text"></p>
+                </section>
+            </div>
+            <section class="course-content">
+                <h2>Course content</h2>
 
-    <section class="course-about">
-        <h2>About this course</h2>
-        <p id="course-about-text"></p>
-    </section>
-</div>
-<section class="course-content">
-    <h2>Course content</h2>
+                <ol id="lesson-list"></ol>
+                <p id="lessons-status">Lessons coming soon.</p>
+            </section>
+            <div class="course-actions">
+                <label class="course-consent">
+                    <input type="checkbox" id="course-consent" />
+                    Save my progress and notes, so I can see how far I've come
+                    (optional).
+                </label>
 
-    <ol id="lesson-list">
-    </ol>
-    <p id="lessons-status">Lessons coming soon.</p>
-</section>
-<div class="course-actions">
-        <label class="course-consent">
-        <input type="checkbox" id="course-consent">
-        Save my progress and notes, so I can see how far I've come (optional).
-    </label>
-    
-    <p id="course-consent-message" role="status">
-        You can start without saving. If you save, you can stop and delete your data anytime on your profile.
-    </p>
+                <p id="course-consent-message" role="status">
+                    You can start without saving. If you save, you can stop and
+                    delete your data anytime on your profile.
+                </p>
 
-    <button
-        type="button"
-        id="start-course-btn"
-        disabled
-    >
-        Start course
-    </button>
-</div>
-</main>
-<footer class="site-footer">
-    <div class="footer-content">
-        <div class="footer-brand">
-            <img src="logos/highcharts-logo-dark.png" alt="Highcharts" class="footer-logo">
-            <p>Learn, practise and grow your data visualisation skills.</p>
-        </div>
+                <button type="button" id="start-course-btn" disabled>
+                    Start course
+                </button>
+            </div>
+        </main>
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img
+                        src="logos/highcharts-logo-dark.png"
+                        alt="Highcharts"
+                        class="footer-logo"
+                    />
+                    <p>
+                        Learn, practise and grow your data visualisation skills.
+                    </p>
+                </div>
 
-        <nav class="footer-nav" aria-label="Footer navigation">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="courses.html">Courses</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </div>
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="courses.html">Courses</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </div>
 
-    <div class="footer-bottom">
-        <p>&copy; 2026 Highsoft Course Portal. Student project prototype.</p>
-    </div>
-</footer>
-<script src="js/student-nav.js"></script>
-<script src="js/course-images.js"></script>
-<script src="js/course-detail.js"></script>
-<script src="js/student-help.js" defer></script>
-
-</body>
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2026 Highsoft Course Portal. Student project
+                    prototype.
+                </p>
+            </div>
+        </footer>
+        <script src="js/student-nav.js"></script>
+        <script src="js/course-images.js"></script>
+        <script src="js/course-detail.js"></script>
+        <script src="js/student-help.js" defer></script>
+    </body>
 </html>

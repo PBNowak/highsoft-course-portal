@@ -26,7 +26,6 @@
 }
 
 @media (max-width: 768px) {
-
     /* --------------------------------------
              2. Page and text 
     ------------------------------------------- */
@@ -94,10 +93,12 @@
         padding: 6px;
     }
 
-        /* The profile menu: full width under the header, so it never goes off screen */
+    /* The profile menu: full width under the header, so it never goes off screen */
     .student-nav-menu {
         position: fixed;
-        top: calc(var(--header-height, 70px) + 4px);   /* right below the sticky header (height from js/student-nav.js) */
+        top: calc(
+            var(--header-height, 70px) + 4px
+        ); /* right below the sticky header (height from js/student-nav.js) */
         left: 16px;
         right: 16px;
         min-width: 0;
@@ -133,7 +134,7 @@
        Only on pages that have a menu button (not admin). */
     header nav:has(.nav-toggle) ul {
         display: none;
-        order: 10;          /* puts the menu on its own row under the header */
+        order: 10; /* puts the menu on its own row under the header */
         width: 100%;
         flex-direction: column;
         gap: 0;
@@ -188,9 +189,9 @@
        Image on the left, title, level and one line of description on the right.
        Only #course-list, so the landing page carousel keeps the big cards. */
     #course-list .course-card {
-        position: relative;              /* the invisible button below is placed inside the card */
+        position: relative; /* the invisible button below is placed inside the card */
         display: grid;
-        grid-template-columns: 80px minmax(0, 1fr);   /* minmax(0, ...) lets long text shrink so "…" works */
+        grid-template-columns: 80px minmax(0, 1fr); /* minmax(0, ...) lets long text shrink so "…" works */
         grid-template-areas:
             "image title"
             "image meta"
@@ -388,8 +389,8 @@
     }
 
     #complete-lesson {
-        order: -1;            /* moves it first */
-        flex-basis: 100%;     /* takes the whole row */
+        order: -1; /* moves it first */
+        flex-basis: 100%; /* takes the whole row */
     }
 
     /* -----------------------------------
@@ -399,7 +400,7 @@
         padding: 24px 16px 48px;
     }
 
-        /* Recommended for you: swipeable carousel, like on the landing page */
+    /* Recommended for you: swipeable carousel, like on the landing page */
     #profile-recommended-courses {
         display: flex;
         gap: 16px;
@@ -427,7 +428,7 @@
         height: 44px;
         padding: 0;
         border-radius: 50%;
-        font-size: 0;            /* hides "Need help?" (the aria-label still says what it does) */
+        font-size: 0; /* hides "Need help?" (the aria-label still says what it does) */
     }
 
     .student-help-button::before {
@@ -460,18 +461,18 @@
         display: flex;
         gap: 16px;
         overflow-x: auto;
-        scroll-snap-type: x mandatory;   /* the cards snap into place */
+        scroll-snap-type: x mandatory; /* the cards snap into place */
         margin-left: -16px;
         margin-right: -16px;
         padding: 0 16px 12px;
     }
 
     .week-courses .course-card {
-        flex: 0 0 80%;                   /* 80% wide, so the next card peeks in */
+        flex: 0 0 80%; /* 80% wide, so the next card peeks in */
         scroll-snap-align: start;
     }
 
-        /* ----------------------------
+    /* ----------------------------
              11. Admin page
      ----------------------------- */
 
@@ -492,5 +493,4 @@
         flex: 1;
         padding: 8px;
     }
-
 }

@@ -1,5 +1,4 @@
-
- // Get courses from our Flask backend
+// Get courses from our Flask backend
 async function loadCourses() {
     try {
         const response = await fetch("/api/courses");
@@ -29,23 +28,22 @@ async function loadCourses() {
         let filteredCourses = courses;
         // Sort courses by duration (shortest first)
 
-function sortCourses() {
-    if (sortSelect.value === "shortest") {
-        filteredCourses.sort((a, b) => {
-            return parseFloat(a.duration) - parseFloat(b.duration);
-        });
-    } else {
-        // Restore the original order from the Flask API
-        filteredCourses.sort((a, b) => a.id - b.id);
-    }
-}
-
+        function sortCourses() {
+            if (sortSelect.value === "shortest") {
+                filteredCourses.sort((a, b) => {
+                    return parseFloat(a.duration) - parseFloat(b.duration);
+                });
+            } else {
+                // Restore the original order from the Flask API
+                filteredCourses.sort((a, b) => a.id - b.id);
+            }
+        }
 
         function displayCourses() {
             courseList.innerHTML = "";
             courseCount.textContent = `${filteredCourses.length} courses available`;
 
-            filteredCourses.slice(0, visibleCourses).forEach(course => {
+            filteredCourses.slice(0, visibleCourses).forEach((course) => {
                 const card = document.createElement("article");
                 card.className = "course-card";
 
@@ -54,13 +52,13 @@ function sortCourses() {
                 const title = document.createElement("h3");
                 title.textContent = course.title;
 
-                               const level = document.createElement("span");
+                const level = document.createElement("span");
                 level.className = `course-level level-${course.level.toLowerCase()}`;
                 level.textContent = course.level;
 
-              const duration = document.createElement("p");
-              duration.className = "course-duration";
-duration.textContent = `~ ${course.duration}`;
+                const duration = document.createElement("p");
+                duration.className = "course-duration";
+                duration.textContent = `~ ${course.duration}`;
 
                 // Badge + duration on one row
                 const meta = document.createElement("div");
@@ -76,8 +74,8 @@ duration.textContent = `~ ${course.duration}`;
                 button.textContent = "View course";
                 button.type = "button";
                 button.addEventListener("click", () => {
-    window.location.href = `course-detail.html?course_id=${course.id}`;
-});
+                    window.location.href = `course-detail.html?course_id=${course.id}`;
+                });
 
                 card.append(image, meta, title, description, button);
                 courseList.appendChild(card);
@@ -85,7 +83,8 @@ duration.textContent = `~ ${course.duration}`;
 
             // Hide the button when all courses are visible
             if (loadMoreButton) {
-                loadMoreButton.hidden = visibleCourses >= filteredCourses.length;
+                loadMoreButton.hidden =
+                    visibleCourses >= filteredCourses.length;
             }
         }
 
@@ -96,77 +95,85 @@ duration.textContent = `~ ${course.duration}`;
             });
         }
 
-        
         // Filter courses as the user types
         searchInput.addEventListener("input", () => {
             const searchText = searchInput.value.toLowerCase().trim();
 
-            filteredCourses = courses.filter(course => {
-    const matchesSearch =
-        course.title.toLowerCase().includes(searchText) ||
-        course.description.toLowerCase().includes(searchText);
+            filteredCourses = courses.filter((course) => {
+                const matchesSearch =
+                    course.title.toLowerCase().includes(searchText) ||
+                    course.description.toLowerCase().includes(searchText);
 
-    const matchesLevel =
-    levelFilter.value === "" ||
-    course.level.toLowerCase() === levelFilter.value;
+                const matchesLevel =
+                    levelFilter.value === "" ||
+                    course.level.toLowerCase() === levelFilter.value;
 
-const hours = parseFloat(course.duration);
+                const hours = parseFloat(course.duration);
 
-const matchesDuration =
-    durationFilter.value === "" ||
-    (durationFilter.value === "short" && hours <= 1) ||
-    (durationFilter.value === "medium" && hours >= 1 && hours <= 3) ||
-    (durationFilter.value === "long" && hours > 3);
+                const matchesDuration =
+                    durationFilter.value === "" ||
+                    (durationFilter.value === "short" && hours <= 1) ||
+                    (durationFilter.value === "medium" &&
+                        hours >= 1 &&
+                        hours <= 3) ||
+                    (durationFilter.value === "long" && hours > 3);
 
-const matchesTopic =
-    topicFilter.value === "" ||
-    course.title.toLowerCase().includes(topicFilter.value) ||
-    course.description.toLowerCase().includes(topicFilter.value);
+                const matchesTopic =
+                    topicFilter.value === "" ||
+                    course.title.toLowerCase().includes(topicFilter.value) ||
+                    course.description
+                        .toLowerCase()
+                        .includes(topicFilter.value);
 
-const matchesChartType =
-    chartTypeFilter.value === "" ||
-    course.chart_type === chartTypeFilter.value;
+                const matchesChartType =
+                    chartTypeFilter.value === "" ||
+                    course.chart_type === chartTypeFilter.value;
 
-return matchesSearch && matchesLevel && matchesDuration && matchesTopic && matchesChartType;
-});
+                return (
+                    matchesSearch &&
+                    matchesLevel &&
+                    matchesDuration &&
+                    matchesTopic &&
+                    matchesChartType
+                );
+            });
 
             // Keep the selected sorting order when searching
-sortCourses();
+            sortCourses();
 
-// Start from the first six matching courses
-visibleCourses = 6;
-displayCourses();
+            // Start from the first six matching courses
+            visibleCourses = 6;
+            displayCourses();
         });
 
         // Update courses when the sorting option changes
-sortSelect.addEventListener("change", () => {
-    filteredCourses = [...filteredCourses];
-    sortCourses();
-    visibleCourses = 6;
-    displayCourses();
-});
+        sortSelect.addEventListener("change", () => {
+            filteredCourses = [...filteredCourses];
+            sortCourses();
+            visibleCourses = 6;
+            displayCourses();
+        });
 
-// Update courses when the level filter changes
-levelFilter.addEventListener("change", () => {
-    searchInput.dispatchEvent(new Event("input"));
-});
+        // Update courses when the level filter changes
+        levelFilter.addEventListener("change", () => {
+            searchInput.dispatchEvent(new Event("input"));
+        });
 
-// Update courses when the duration filter changes
-durationFilter.addEventListener("change", () => {
-    searchInput.dispatchEvent(new Event("input"));
-});
+        // Update courses when the duration filter changes
+        durationFilter.addEventListener("change", () => {
+            searchInput.dispatchEvent(new Event("input"));
+        });
 
-// Update courses when the topic filter changes
-topicFilter.addEventListener("change", () => {
-    searchInput.dispatchEvent(new Event("input"));
-});
+        // Update courses when the topic filter changes
+        topicFilter.addEventListener("change", () => {
+            searchInput.dispatchEvent(new Event("input"));
+        });
 
-// Update courses when the chart type filter changes
-chartTypeFilter.addEventListener("change", () => {
-    searchInput.dispatchEvent(new Event("input"));
-});
+        // Update courses when the chart type filter changes
+        chartTypeFilter.addEventListener("change", () => {
+            searchInput.dispatchEvent(new Event("input"));
+        });
         displayCourses();
-
     } catch (error) {
         console.error("Could not load courses:", error);
     }

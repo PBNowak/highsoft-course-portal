@@ -19,7 +19,6 @@
    They override some rules in sections 1-5, so keep the order.
    ============================================================ */
 
-
 /* ============================================================
    1. LAYOUT
    ============================================================ */
@@ -338,7 +337,9 @@
 /* Keep the lesson list visible while scrolling (desktop) */
 .lesson-sidebar-inner {
     position: sticky;
-    top: calc(var(--header-height, 80px) + 24px);   /* stops below the sticky header */
+    top: calc(
+        var(--header-height, 80px) + 24px
+    ); /* stops below the sticky header */
 }
 
 /* Lesson sidebar - navigation circles */
@@ -395,12 +396,12 @@
 /* The list title is a <summary> (so it can be folded on mobile).
    On desktop the list is always open, so the title is not clickable */
 .lesson-sidebar summary {
-    list-style: none;          /* hides the browser's own arrow */
+    list-style: none; /* hides the browser's own arrow */
     pointer-events: none;
 }
 
 .lesson-sidebar summary::-webkit-details-marker {
-    display: none;             /* hides the arrow in Safari */
+    display: none; /* hides the arrow in Safari */
 }
 
 .lesson-sidebar h2 {
@@ -684,7 +685,7 @@
     line-height: 1.5;
     resize: vertical;
     background-color: var(--surface-card);
-color: var(--ink);
+    color: var(--ink);
 }
 
 /* Save notes button and message */

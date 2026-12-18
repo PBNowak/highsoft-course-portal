@@ -7,7 +7,7 @@ document.documentElement.dataset.theme = savedTheme;
 function updateThemeButton() {
     const isDark = document.documentElement.dataset.theme === "dark";
 
-    document.querySelectorAll(".theme-toggle").forEach(button => {
+    document.querySelectorAll(".theme-toggle").forEach((button) => {
         button.setAttribute("aria-pressed", isDark);
 
         // Hover text: tells the user what clicking the button will do
@@ -28,7 +28,7 @@ function toggleTheme() {
 
     updateThemeButton();
     // Notify charts that the theme has changed
-document.dispatchEvent(new Event("themeChanged"));
+    document.dispatchEvent(new Event("themeChanged"));
 }
 
 // Update the button when the page loads
