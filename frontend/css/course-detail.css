@@ -10,7 +10,6 @@
      4. START COURSE AND CONSENT
    ============================================================ */
 
-
 /* ============================================================
    1. TOP SECTION
    ============================================================ */
@@ -130,8 +129,8 @@
     margin-bottom: 12px;
     border-radius: 4px;
     display: flex;
-justify-content: space-between;
-align-items: center;
+    justify-content: space-between;
+    align-items: center;
 }
 
 /* Course detail - lesson durations */

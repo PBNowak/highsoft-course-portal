@@ -11,7 +11,6 @@
      6. STUDENT DETAILS
    ============================================================ */
 
-
 /* ============================================================
    1. KEY NUMBERS
    ============================================================ */
@@ -47,8 +46,6 @@
     color: var(--muted);
 }
 
-
-
 /* ============================================================
    2. SECTIONS
    ============================================================ */
@@ -75,7 +72,6 @@
     color: var(--brand-deep);
 }
 
-
 /* ============================================================
    3. TOP COURSES CHART
    ============================================================ */
@@ -85,7 +81,7 @@
     display: flex;
     border: 1px solid var(--border-strong);
     border-radius: 999px;
-    overflow: hidden;   /* keeps the button corners inside the rounded border */
+    overflow: hidden; /* keeps the button corners inside the rounded border */
 }
 
 .toggle-btn {
@@ -162,8 +158,6 @@
     color: var(--muted);
 }
 
-
-
 /* ============================================================
    4. STUDENTS TABLE
    ============================================================ */
@@ -171,7 +165,7 @@
 .students-table {
     width: 100%;
     margin-top: 16px;
-    border-collapse: collapse;   /* one shared line between cells instead of double borders */
+    border-collapse: collapse; /* one shared line between cells instead of double borders */
     text-align: left;
 }
 
@@ -203,7 +197,7 @@
     vertical-align: middle;
     background-color: var(--surface-band);
     border-radius: 999px;
-    overflow: hidden;            /* keeps the fill inside the rounded ends */
+    overflow: hidden; /* keeps the fill inside the rounded ends */
 }
 
 .progress-fill {
@@ -263,7 +257,6 @@
     }
 }
 
-
 /* ============================================================
    5. VIEW SWITCH (header)
    ============================================================ */
@@ -310,7 +303,7 @@
    ============================================================ */
 
 #student-details-list {
-    list-style: none;   /* remove the bullet points */
+    list-style: none; /* remove the bullet points */
     margin: 16px 0 0;
     padding: 0;
 }

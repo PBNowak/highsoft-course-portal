@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("contact-form");
     const feedback = document.getElementById("contact-feedback");

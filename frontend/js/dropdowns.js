@@ -9,17 +9,20 @@
 // landing.js work like before.
 
 document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll(".course-filters select, select[data-label]")
+    document
+        .querySelectorAll(".course-filters select, select[data-label]")
         .forEach(createDropdown);
 });
-
 
 // Build a button + menu for one <select>
 function createDropdown(select) {
     const wrapper = document.createElement("div");
     wrapper.className = "dropdown";
     // Name for screen readers, e.g. "Filter by level"
-    wrapper.dataset.name = select.getAttribute("aria-label") || select.labels[0]?.textContent || "";
+    wrapper.dataset.name =
+        select.getAttribute("aria-label") ||
+        select.labels[0]?.textContent ||
+        "";
 
     const toggle = document.createElement("button");
     toggle.type = "button";
@@ -31,7 +34,7 @@ function createDropdown(select) {
     menu.hidden = true;
 
     // One menu button per option in the select
-    Array.from(select.options).forEach(option => {
+    Array.from(select.options).forEach((option) => {
         const item = document.createElement("button");
         item.type = "button";
         item.textContent = option.textContent;
@@ -39,7 +42,7 @@ function createDropdown(select) {
 
         item.addEventListener("click", () => {
             select.value = option.value;
-            select.dispatchEvent(new Event("change"));   // tells the page to filter or sort again
+            select.dispatchEvent(new Event("change")); // tells the page to filter or sort again
             updateDropdown(select);
             closeAllDropdowns();
             toggle.focus();
@@ -50,7 +53,7 @@ function createDropdown(select) {
 
     toggle.addEventListener("click", () => {
         const isOpen = toggle.getAttribute("aria-expanded") === "true";
-        closeAllDropdowns();   // only one menu open at a time
+        closeAllDropdowns(); // only one menu open at a time
 
         if (!isOpen) {
             menu.hidden = false;
@@ -66,7 +69,6 @@ function createDropdown(select) {
     updateDropdown(select);
 }
 
-
 // Show the chosen value on the button and mark it in the menu
 function updateDropdown(select) {
     const wrapper = select.closest(".dropdown");
@@ -75,29 +77,32 @@ function updateDropdown(select) {
 
     // A fixed text if the select has data-label (like "Sort"), otherwise the chosen option
     toggle.textContent = select.dataset.label || chosen.textContent;
-    toggle.setAttribute("aria-label", `${wrapper.dataset.name}: ${chosen.textContent}`);
+    toggle.setAttribute(
+        "aria-label",
+        `${wrapper.dataset.name}: ${chosen.textContent}`,
+    );
 
-    wrapper.querySelectorAll(".dropdown-menu button").forEach(item => {
-        item.setAttribute("aria-pressed", String(item.dataset.value === select.value));
+    wrapper.querySelectorAll(".dropdown-menu button").forEach((item) => {
+        item.setAttribute(
+            "aria-pressed",
+            String(item.dataset.value === select.value),
+        );
     });
 }
-
 
 // Update all buttons, e.g. after landing.js has reset the filters
 function refreshDropdowns() {
     document.querySelectorAll(".dropdown select").forEach(updateDropdown);
 }
 
-
 function closeAllDropdowns() {
-    document.querySelectorAll(".dropdown-toggle").forEach(toggle => {
+    document.querySelectorAll(".dropdown-toggle").forEach((toggle) => {
         toggle.setAttribute("aria-expanded", "false");
     });
-    document.querySelectorAll(".dropdown-menu").forEach(menu => {
+    document.querySelectorAll(".dropdown-menu").forEach((menu) => {
         menu.hidden = true;
     });
 }
-
 
 // Close when clicking outside or pressing Escape
 document.addEventListener("click", (event) => {

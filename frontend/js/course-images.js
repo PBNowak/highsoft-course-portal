@@ -5,11 +5,11 @@ function createCourseImage(courseId) {
     const wrapper = document.createElement("div");
     wrapper.className = "course-image";
 
-    ["light", "dark"].forEach(theme => {
+    ["light", "dark"].forEach((theme) => {
         const img = document.createElement("img");
         img.src = `images/courses/course-${courseId}-${theme}.png`;
-        img.alt = "";            // decorative: the course title is shown next to it
-        img.loading = "lazy";    // only loaded when the image is about to be shown
+        img.alt = ""; // decorative: the course title is shown next to it
+        img.loading = "lazy"; // only loaded when the image is about to be shown
         img.className = `img-${theme}`;
         wrapper.appendChild(img);
     });

@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
     // Create the floating help button
     const helpButton = document.createElement("button");
@@ -54,6 +53,4 @@ document.addEventListener("DOMContentLoaded", () => {
             helpButton.focus();
         }
     });
-
-
 });
