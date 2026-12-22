@@ -238,6 +238,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             completedLessonIds = progressData.completed_lessons.map((item) =>
                 Number(item.lesson_id),
             );
+            // Logged out: show no progress, even though the backend always uses Kari
+            if (isLoggedOut()) {
+                completedLessonIds = [];
+            }
             const lessonProgressBar =
                 document.getElementById("lesson-progress");
 
@@ -333,9 +337,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                     `/api/students/${studentId}/progress`,
                 );
                 const progress = await response.json();
-                const doneIds = progress.completed_lessons.map((item) =>
-                    Number(item.lesson_id),
-                );
+                const doneIds = isLoggedOut()
+                    ? []
+                    : progress.completed_lessons.map((item) =>
+                          Number(item.lesson_id),
+                      );
 
                 // Collect the numbers of the lessons that are not completed yet
                 const missing = [];

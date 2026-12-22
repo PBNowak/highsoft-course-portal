@@ -46,9 +46,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         const progress = await progressResponse.json();
 
         // Count completed lessons belonging to this course
-        const completedLessonIds = progress.completed_lessons.map((item) =>
-            Number(item.lesson_id),
-        );
+        // Logged out: no lessons count as completed, so the page sends you back
+        const loggedOut = localStorage.getItem("demoLoggedOut") === "true";
+        const completedLessonIds = loggedOut
+            ? []
+            : progress.completed_lessons.map((item) => Number(item.lesson_id));
 
         const completedCount = lessons.filter((lesson) =>
             completedLessonIds.includes(Number(lesson.id)),
