@@ -172,7 +172,12 @@ function formatDate(dateText) {
 // --- Top courses chart ---
 // mode is "started", "highest" or "lowest"
 function showCoursesChart(mode) {
+    // [...adminCourses] makes a copy, because sort() changes the list it sorts.
+    // Without the copy, the original order would be lost.
     const sorted = [...adminCourses];
+
+    // sort() compares two courses (a and b) at a time.
+    // b - a = biggest first, a - b = smallest first.
 
     if (mode === "started") {
         sorted.sort((a, b) => b.students_started - a.students_started);
@@ -182,7 +187,10 @@ function showCoursesChart(mode) {
         sorted.sort((a, b) => a.avg_completion - b.avg_completion);
     }
 
+    // Most started shows a count, the other two show a percentage
     const isCount = mode === "started";
+
+    // map() turns each course into one value: a list of titles and a list of numbers
 
     const titles = sorted.map((course) => course.title);
     const values = sorted.map((course) =>
@@ -192,9 +200,13 @@ function showCoursesChart(mode) {
     // Highcharts failed to load (for example blocked by the browser): skip the chart
     if (typeof Highcharts === "undefined") return;
 
-    // Read the current theme colours from style.css
+    // AI-assisted (Claude): suggested getComputedStyle to read the CSS colours.
+    // Highcharts can't read CSS variables, so we read the real colour values
+    // from :root in style.css. Then the chart always matches the palette.
     const themeColors = getComputedStyle(document.documentElement);
 
+    // AI-assisted (Claude): drafted the Highcharts settings
+    // Highcharts.chart(id of the div, settings)
     Highcharts.chart("courses-chart", {
         chart: {
             type: "column",
@@ -202,7 +214,7 @@ function showCoursesChart(mode) {
             style: { fontFamily: "IBM Plex Sans, sans-serif" },
         },
 
-        title: { text: null },
+        title: { text: null }, // the <h2> in the HTML is the title
 
         xAxis: {
             categories: titles,
@@ -228,10 +240,10 @@ function showCoursesChart(mode) {
             },
             gridLineColor: themeColors.getPropertyValue("--border").trim(),
             allowDecimals: false,
-            max: isCount ? null : 100,
+            max: isCount ? null : 100, // percentages always go up to 100
         },
 
-        legend: { enabled: false },
+        legend: { enabled: false }, // only one series, so no legend needed
 
         tooltip: {
             valueSuffix: isCount ? " students" : "%",
